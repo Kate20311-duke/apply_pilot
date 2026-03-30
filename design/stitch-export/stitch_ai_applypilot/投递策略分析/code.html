@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6366f1",
+                        "on-primary": "#ffffff",
+                        "background": "#f8fafc",
+                        "surface": "#ffffff",
+                        "on-surface": "#0f172a",
+                        "on-surface-variant": "#64748b",
+                        "outline-variant": "#e2e8f0",
+                        "success": "#22c55e",
+                        "warning": "#f59e0b",
+                        "error": "#ef4444"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "PingFang SC", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', 'PingFang SC', sans-serif; }
+        .stripe-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.2s ease;
+        }
+        .stripe-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex flex-col gap-2 p-6 h-screen w-64 border-r border-outline-variant bg-white sticky top-0">
+<div class="flex flex-col mb-10 px-2">
+<span class="text-xl font-bold text-primary tracking-tight">ApplyPilot</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-widest opacity-60">Insight Dashboard</span>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">仪表盘</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="text-sm font-medium">岗位列表</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="Ads_click">ads_click</span>
+<span class="text-sm font-medium">申请追踪</span>
+</a>
+<!-- Active State: 数据统计 -->
+<a class="flex items-center gap-3 px-3 py-2 bg-indigo-50 text-primary rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="text-sm font-semibold">数据统计</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="source">source</span>
+<span class="text-sm font-medium">来源管理</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold shadow-sm hover:opacity-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+            开始新申请
+        </button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full flex justify-between items-center px-8 h-16 bg-white/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-sm">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-slate-50 border border-outline-variant rounded-lg py-1.5 pl-10 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="搜索面试或公司..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-slate-50 transition-colors rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkjrzXv-NIkME0tnasV9xld8XSiXRaGh47OI9uP13hpD5fSFI4iM6_3jRz3gzO6OJ-m9Cl7hmFpe-l0R2JHUZ9lZD7mjYFskSbTdqK3tmJX5rqvYYNCE5r_SagFz0mX-FzoAy0mSYg4e0rtUtx9hli2ysBrkYPCVfwo8rMpoLR6OjU999iFHllE-mcQsS7vF5JR70-kF_9dxQW5XxF8Q3GUnlCYVRoeuxYU8FPVhu-_8P87SA8MkVLZmmHkviQcuvWC1oQ0wjxi88c"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-6">
+<div>
+<h1 class="text-2xl font-bold text-on-surface tracking-tight">求职决策支持</h1>
+<p class="text-on-surface-variant text-sm mt-1">基于 AI 算法的求职效能分析与策略建议</p>
+</div>
+<div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-semibold bg-white shadow-sm rounded-md text-on-surface">最近30天</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface rounded-md transition-all">本季度</button>
+</div>
+</div>
+<!-- AI Strategy Insight Panel (Requirement 1) -->
+<section class="stripe-card p-6 rounded-xl border-l-4 border-l-primary bg-indigo-50/30">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-bold text-primary mb-1 uppercase tracking-wider">AI 策略洞察 · 本周建议</h3>
+<p class="text-sm text-on-surface leading-relaxed">
+                        您的 <span class="font-bold">数据分析岗位</span> 简历在互联网行业的转化率提升了 <span class="text-success font-bold">15%</span>，建议继续保持当前的简历修改策略。
+                        同时检测到您在 <span class="font-bold">金融科技</span> 领域的面试转化率处于低位 (4%)，建议增加相关领域的业务知识储备或调整期望。
+                    </p>
+</div>
+<button class="text-xs font-bold text-primary hover:underline">查看详情</button>
+</div>
+</section>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="stripe-card p-6 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">投递总数</span>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="send">send</span>
+</div>
+<div class="text-2xl font-bold">128</div>
+<div class="mt-2 text-xs text-success font-medium flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                    +12% <span class="text-on-surface-variant/60 ml-1">vs 上月</span>
+</div>
+</div>
+<div class="stripe-card p-6 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">面试邀请</span>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="groups">groups</span>
+</div>
+<div class="text-2xl font-bold">14</div>
+<div class="mt-2 text-xs text-success font-medium flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                    +20% <span class="text-on-surface-variant/60 ml-1">vs 上月</span>
+</div>
+</div>
+<!-- Requirement 2: Application Funnel with Rates -->
+<div class="md:col-span-2 stripe-card p-6 rounded-xl bg-slate-900 text-white">
+<div class="flex justify-between items-start mb-6">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">全链路转化漏斗</span>
+<span class="px-2 py-0.5 rounded bg-success/20 text-success text-[10px] font-bold">高于同类 85%</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex-1 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-400">投递 → 面试</span>
+<span class="text-xs font-bold text-success">10.9%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[11%]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-400">面试 → Offer</span>
+<span class="text-xs font-bold text-primary">14.3%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[14%]"></div>
+</div>
+</div>
+<div class="border-l border-slate-800 pl-6 flex flex-col items-center">
+<span class="text-3xl font-bold">2</span>
+<span class="text-[10px] text-slate-400 uppercase">Offer 已获得</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Row: Comparisons -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Requirement 3: Channel Performance (Applied vs Interview) -->
+<section class="stripe-card p-6 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider">不同来源渠道效果对比</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-[10px] font-bold text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 投递数
+                        </div>
+<div class="flex items-center gap-2 text-[10px] font-bold text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-indigo-200"></span> 面试数
+                        </div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="group">
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>LinkedIn</span>
+<span class="text-on-surface-variant">45 投递 / 8 面试</span>
+</div>
+<div class="h-4 flex gap-1 items-center">
+<div class="h-full bg-primary rounded-sm w-[60%]"></div>
+<div class="h-full bg-indigo-200 rounded-sm w-[15%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>BOSS 直聘</span>
+<span class="text-on-surface-variant">52 投递 / 4 面试</span>
+</div>
+<div class="h-4 flex gap-1 items-center">
+<div class="h-full bg-primary rounded-sm w-[70%]"></div>
+<div class="h-full bg-indigo-200 rounded-sm w-[8%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>内推渠道</span>
+<span class="text-on-surface-variant">12 投递 / 6 面试</span>
+</div>
+<div class="h-4 flex gap-1 items-center">
+<div class="h-full bg-primary rounded-sm w-[20%]"></div>
+<div class="h-full bg-indigo-200 rounded-sm w-[12%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Requirement 4: Custom vs Generic Resume -->
+<section class="stripe-card p-6 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider">简历类型效果分析 (回复率)</h2>
+<span class="text-[10px] text-on-surface-variant font-medium">数据更新至今天 10:00</span>
+</div>
+<div class="h-40 flex items-end justify-around gap-4 px-4 border-b border-outline-variant pb-2">
+<div class="w-20 group flex flex-col items-center gap-2">
+<div class="text-[10px] font-bold text-primary mb-1">28.5%</div>
+<div class="w-full bg-primary rounded-t-sm" style="height: 100%;"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">AI 定制化</span>
+</div>
+<div class="w-20 group flex flex-col items-center gap-2">
+<div class="text-[10px] font-bold text-on-surface-variant mb-1">8.2%</div>
+<div class="w-full bg-slate-200 rounded-t-sm" style="height: 30%;"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">通用简历</span>
+</div>
+</div>
+<p class="mt-4 text-[11px] text-on-surface-variant leading-relaxed">
+<span class="text-primary font-bold">结论：</span> 定制化简历能够显著提升 HR 的查阅意愿，建议在优质岗位投递时优先使用定制化版本。
+                </p>
+</section>
+</div>
+<!-- Bottom Row: Alerts and Distribution -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Requirement 5: No Feedback Warning List -->
+<section class="lg:col-span-2 stripe-card rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 border-b border-outline-variant flex items-center justify-between">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-lg" data-icon="report_problem">report_problem</span>
+                        长期无反馈预警
+                    </h2>
+<span class="text-[10px] font-bold bg-warning/10 text-warning px-2 py-0.5 rounded">需跟进 4</span>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="bg-slate-50 border-b border-outline-variant text-[10px] uppercase text-on-surface-variant font-bold">
+<th class="px-6 py-3">公司岗位</th>
+<th class="px-6 py-3">投递渠道</th>
+<th class="px-6 py-3">无反馈时间</th>
+<th class="px-6 py-3 text-right">操作建议</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold">字节跳动 · 产品经理</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-xs">LinkedIn</td>
+<td class="px-6 py-4 text-xs">14天</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-xs hover:underline">投递相似岗</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold">蚂蚁集团 · 数据专家</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-xs">内推</td>
+<td class="px-6 py-4 text-xs">10天</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-xs hover:underline">联系推荐人</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold">腾讯 · UI设计师</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-xs">BOSS直聘</td>
+<td class="px-6 py-4 text-xs">8天</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-xs hover:underline">打招呼</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Distribution Chart (Preserved but restyled) -->
+<section class="stripe-card p-6 rounded-xl flex flex-col">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider mb-8">岗位状态分布</h2>
+<div class="flex-1 flex flex-col items-center justify-center gap-6">
+<div class="relative h-32 w-32">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-slate-100" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-bold">128</span>
+<span class="text-[8px] font-bold text-on-surface-variant uppercase">Total</span>
+</div>
+</div>
+<div class="w-full space-y-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant">进行中</span>
+</div>
+<span class="font-bold">96 (75%)</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-indigo-200"></span>
+<span class="text-on-surface-variant">面试中</span>
+</div>
+<span class="font-bold">19 (15%)</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant/50">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-200"></span>
+<span>已拒绝</span>
+</div>
+<span class="font-bold">13 (10%)</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="mt-auto w-full py-10 bg-white border-t border-outline-variant">
+<div class="max-w-7xl mx-auto flex flex-col items-center gap-6 px-6 text-center">
+<div class="flex gap-8">
+<a class="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">关于我们</a>
+<a class="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">服务条款</a>
+<a class="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">联系支持</a>
+</div>
+<p class="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-widest">© 2024 ApplyPilot AI Insight System. All rights reserved.</p>
+</div>
+</footer>
+</main>
+</body></html>

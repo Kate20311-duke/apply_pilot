@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#0054d6",
+                        "background": "#f8f9fc",
+                        "error": "#ba1a1a",
+                        "primary": "#0050cb",
+                        "on-surface": "#1a1c1e",
+                        "on-surface-variant": "#44474e",
+                        "outline": "#74777f",
+                        "surface-container": "#f0f2f7",
+                        "surface-container-low": "#f8f9fc",
+                        "surface-container-high": "#e2e2e6",
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "PingFang SC", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f8f9fc; }
+        .workbench-panel { background: white; border: 1px solid #e2e8f0; }
+        .step-active { color: #0050cb; border-left: 2px solid #0050cb; background: rgba(0, 80, 203, 0.04); }
+        .step-inactive { color: #64748b; border-left: 2px solid transparent; }
+        .section-divider { border-bottom: 1px solid #f1f5f9; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+<!-- Header -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-6 h-14 bg-white border-b border-slate-200 z-50">
+<div class="flex items-center gap-6">
+<span class="text-lg font-bold tracking-tight text-primary">ApplyPilot <span class="text-slate-400 font-normal ml-1">Workbench</span></span>
+<div class="h-4 w-px bg-slate-200"></div>
+<div class="flex gap-4">
+<a class="text-xs font-medium text-slate-500 hover:text-primary transition-colors" href="#">仪表盘</a>
+<a class="text-xs font-semibold text-primary" href="#">求职工作台</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+<span class="text-[11px] font-bold text-slate-600 uppercase">AI Engine Online</span>
+</div>
+<img alt="User" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBppZGLDPRYYQTnDZvDhLx72jsmTzUJW9uo1CzXlg_6XMMrf_HooRT3NfECOzudPjuRfhPLmxzv8NoIqOMENE439TCRtKMoumtMmP19IOS7_yXGLqSQfPCv8iD4_A4SALhdFoCG3g7TRxSMxzvqckaWTWQP11vm5fu9M3kYOoAkuhdUUUi92-K5Cw9pS9K7qCiCrlnJNNW7oMtosM9-5aaNXJMwtCk1JDPLB5IexAwbBXVyhWJxTE1sGCTXuPNwX8YRBTKLfQAJcsIJ"/>
+</div>
+</nav>
+<div class="flex pt-14 min-h-screen">
+<!-- Main Workbench Area -->
+<main class="flex-1 overflow-y-auto bg-[#f8f9fc] p-6 lg:ml-0">
+<div class="max-w-5xl mx-auto space-y-6">
+<!-- Level 1: Basic Info Bar -->
+<section class="workbench-panel rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">domain</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-on-surface">高级产品设计师 (AI 方向)</h1>
+<div class="flex items-center gap-3 text-xs text-slate-500">
+<span>ByteDance</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span>上海 · 杨浦</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-primary font-medium">LinkedIn 来源</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex bg-slate-100 p-1 rounded-lg">
+<button class="px-3 py-1 text-[11px] font-bold bg-white text-primary shadow-sm rounded-md">待优化</button>
+<button class="px-3 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700">已投递</button>
+<button class="px-3 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700">暂存</button>
+</div>
+<select class="text-xs border-slate-200 rounded-lg py-1.5 focus:ring-primary">
+<option>优先级：高</option>
+<option>优先级：中</option>
+<option>优先级：低</option>
+</select>
+</div>
+</section>
+<!-- Level 2: JD Analysis -->
+<section class="workbench-panel rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phase 01: JD 深度解析</h3>
+<span class="text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-bold">AI 已识别 12 个关键特征</span>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<h4 class="text-sm font-bold mb-3 flex items-center gap-2">核心职责</h4>
+<ul class="space-y-2">
+<li class="text-xs text-slate-600 flex gap-2"><span class="text-primary font-bold">01</span> AI 生产力工具核心链路设计，提示词工程。</li>
+<li class="text-xs text-slate-600 flex gap-2"><span class="text-primary font-bold">02</span> 探索非线性 UI 与生成式交互可能性。</li>
+<li class="text-xs text-slate-600 flex gap-2"><span class="text-primary font-bold">03</span> 构建并维护 AI 组件库规范。</li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold mb-3">技能要求 &amp; 关键词</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">LLM 原理</span>
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">RAG 框架</span>
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">Figma Variants</span>
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">多模态交互</span>
+<span class="px-2 py-1 bg-amber-50 text-amber-700 text-[10px] font-bold rounded border border-amber-200">加分：SaaS 成功案例</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Level 3: Match Analysis -->
+<section class="workbench-panel rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phase 02: 简历匹配诊断</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold">匹配得分:</span>
+<span class="text-lg font-black text-primary">92%</span>
+</div>
+</div>
+<div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="space-y-4">
+<h4 class="text-xs font-bold text-green-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> 匹配优势
+                        </h4>
+<ul class="text-xs space-y-2 text-slate-600 font-medium">
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-green-500 rounded-full mt-1.5 shrink-0"></span> 5年+ 工具类设计经验</li>
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-green-500 rounded-full mt-1.5 shrink-0"></span> 完备的设计系统实操背景</li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs font-bold text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">warning</span> 缺失项 / 风险
+                        </h4>
+<ul class="text-xs space-y-2 text-slate-600 font-medium">
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-error rounded-full mt-1.5 shrink-0"></span> RAG 框架技术理解未在简历体现</li>
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-error rounded-full mt-1.5 shrink-0"></span> 缺少针对“AI 幻觉”的交互方案说明</li>
+</ul>
+</div>
+<div class="bg-primary/5 rounded-lg p-4 flex flex-col justify-center">
+<p class="text-[11px] text-primary font-bold mb-2">AI 战略建议：</p>
+<p class="text-xs text-slate-600 italic leading-relaxed">
+                            "优先强化简历中关于‘动态组件库’与‘提示词引导系统’的部分，这是抵消技术理解缺失的最佳路径。"
+                        </p>
+</div>
+</div>
+</section>
+<!-- Level 4: Execution & Output Area -->
+<section class="workbench-panel rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phase 03: 执行输出区</h3>
+<button class="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">refresh</span> 重新生成
+                    </button>
+</div>
+<div class="p-6 space-y-8">
+<!-- AI Bullet Refinement -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<h4 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">edit_square</span> 简历 Bullet 改写建议
+                            </h4>
+<button class="text-[10px] font-bold text-primary border border-primary/20 px-2 py-1 rounded bg-primary/5 hover:bg-primary/10 transition-all">一键应用到简历</button>
+</div>
+<div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+<p class="text-[10px] text-slate-400 mb-2 font-mono">ORIGINAL:</p>
+<p class="text-xs text-slate-400 line-through mb-3">负责设计系统的维护和组件更新。</p>
+<p class="text-[10px] text-primary mb-2 font-mono">REFINED BY AI:</p>
+<p class="text-xs text-slate-700 font-medium">主导构建了基于 Figma Variants 的 AI 专属动态组件库，支持生成式 UI 的非线性反馈交互，将产品交互响应感提升 40%。</p>
+</div>
+</div>
+<!-- Output Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="space-y-3">
+<h4 class="text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">mail</span> Cover Letter 预览</h4>
+<div class="bg-white border border-slate-200 rounded-lg p-4 h-40 overflow-y-auto text-xs text-slate-600 leading-relaxed font-label relative">
+                                尊敬的招聘经理：<br/><br/>
+                                我对字节跳动的高级产品设计师岗位非常感兴趣。我曾在多个 SaaS 项目中成功落地 AI 赋能功能，对于 RAG 框架下的生产力工具有深刻理解...
+                                <div class="sticky bottom-0 left-0 w-full h-8 bg-gradient-to-t from-white to-transparent"></div>
+</div>
+<button class="w-full py-2 bg-slate-800 text-white rounded-lg text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">content_copy</span> 复制文案
+                            </button>
+</div>
+<div class="space-y-3">
+<h4 class="text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">forum</span> 面试高频预测</h4>
+<div class="space-y-3">
+<div class="p-3 border border-slate-100 rounded-lg hover:border-primary/20 transition-all group">
+<p class="text-xs font-bold text-slate-700 group-hover:text-primary mb-1">如何定义 AI 产品的“愉悦感”交互？</p>
+<p class="text-[10px] text-slate-400">侧重于 LLM 响应时长的视觉占位与心理安慰策略。</p>
+</div>
+<div class="p-3 border border-slate-100 rounded-lg hover:border-primary/20 transition-all group">
+<p class="text-xs font-bold text-slate-700 group-hover:text-primary mb-1">请结合 RAG 谈谈数据隐私与体验的平衡。</p>
+<p class="text-[10px] text-slate-400">考察点：JD 提到的算法配合与数据反馈优化。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-12 py-6 border-t border-slate-200 flex flex-col items-center gap-2 opacity-50">
+<p class="text-[10px] font-medium text-slate-500">APPLYPILOT PROFESSIONAL WORKBENCH V2.4.1</p>
+<p class="text-[10px] text-slate-400">© 2024 AI Job Assistant. All data encrypted.</p>
+</footer>
+</main>
+<!-- Right Sidebar: Workflow Steps -->
+<aside class="w-72 bg-white border-l border-slate-200 sticky top-14 h-[calc(100vh-3.5rem)] hidden xl:block overflow-y-auto">
+<div class="p-6">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-400">Workflow Guide</span>
+</div>
+<nav class="space-y-1">
+<div class="step-active p-3 rounded-r-lg">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 1</span>
+<span class="text-xs font-bold">JD 自动化解析</span>
+</div>
+<p class="text-[10px] mt-1 opacity-70">提取 12 个关键技能点</p>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 2</span>
+<span class="text-xs font-medium">简历匹配度扫描</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 3</span>
+<span class="text-xs font-medium">简历 Bullet 增强</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 4</span>
+<span class="text-xs font-medium">生成个性化自荐信</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 5</span>
+<span class="text-xs font-medium">面试预测与模考</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer border-l-2 border-slate-200">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 6</span>
+<span class="text-xs font-medium">投递与状态追踪</span>
+</div>
+</div>
+</nav>
+<div class="mt-12 space-y-3">
+<button class="w-full py-3 bg-primary text-white rounded-xl font-bold text-xs shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:-translate-y-0.5 transition-all">
+                    标记为已优化
+                    <span class="material-symbols-outlined text-sm">verified</span>
+</button>
+<button class="w-full py-3 border border-slate-200 text-slate-600 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                    下载优化后简历
+                    <span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+<div class="mt-12 pt-6 border-t border-slate-100">
+<p class="text-[10px] font-bold text-slate-400 uppercase mb-4 tracking-tighter">Quick Attachments</p>
+<div class="space-y-2">
+<div class="flex items-center p-2 bg-slate-50 rounded border border-slate-100 cursor-pointer">
+<span class="material-symbols-outlined text-xs text-slate-400 mr-2">description</span>
+<span class="text-[10px] text-slate-600 truncate">JD_Official.pdf</span>
+</div>
+<div class="flex items-center p-2 bg-slate-50 rounded border border-slate-100 cursor-pointer">
+<span class="material-symbols-outlined text-xs text-slate-400 mr-2">attachment</span>
+<span class="text-[10px] text-slate-600 truncate">My_Resume_V5.pdf</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

@@ -1,0 +1,2775 @@
+<!-- Design System -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ApplyPilot - 智能求职助手</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#0054d6",
+              "background": "#f9f9ff",
+              "error": "#ba1a1a",
+              "primary-fixed-dim": "#b3c5ff",
+              "on-surface": "#141b2b",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#001849",
+              "primary": "#0050cb",
+              "surface-dim": "#d3daef",
+              "on-background": "#141b2b",
+              "inverse-on-surface": "#edf0ff",
+              "surface-container-low": "#f1f3ff",
+              "surface-container-high": "#e1e8fd",
+              "on-surface-variant": "#424656",
+              "outline": "#727687",
+              "on-secondary-container": "#294487",
+              "error-container": "#ffdad6",
+              "tertiary-container": "#cc4204",
+              "tertiary-fixed": "#ffdbd0",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "surface-container": "#e9edff",
+              "on-primary": "#ffffff",
+              "outline-variant": "#c2c6d8",
+              "secondary-fixed-dim": "#b3c5ff",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#dae1ff",
+              "on-secondary-fixed-variant": "#284386",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-tertiary-fixed-variant": "#832600",
+              "tertiary": "#a33200",
+              "on-primary-fixed-variant": "#003fa4",
+              "surface-container-highest": "#dce2f7",
+              "primary-fixed": "#dae1ff",
+              "inverse-primary": "#b3c5ff",
+              "secondary-container": "#9bb4fe",
+              "secondary": "#425ca0",
+              "on-tertiary-fixed": "#390c00",
+              "primary-container": "#0066ff",
+              "on-primary-container": "#f8f7ff",
+              "surface": "#f9f9ff",
+              "on-error": "#ffffff",
+              "inverse-surface": "#293040",
+              "surface-bright": "#f9f9ff",
+              "on-secondary-fixed": "#001849",
+              "on-tertiary-container": "#fff6f4",
+              "surface-variant": "#dce2f7"
+            },
+            fontFamily: {
+              "headline": ["Inter", "PingFang SC", "sans-serif"],
+              "body": ["Inter", "PingFang SC", "sans-serif"],
+              "label": ["Inter", "PingFang SC", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      body {
+        font-family: 'Inter', 'PingFang SC', sans-serif;
+        color: #141b2b;
+        background-color: #f9f9ff;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary/10 selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-50 border-b border-slate-200/50 dark:border-slate-800/50 shadow-sm shadow-blue-900/5">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-700 dark:text-blue-500">ApplyPilot</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-blue-700 dark:text-blue-400 font-semibold border-b-2 border-blue-600 font-sans text-sm tracking-tight" href="#">功能</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-sans text-sm tracking-tight transition-colors duration-200" href="#">价格</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-sans text-sm tracking-tight transition-colors duration-200" href="#">关于我们</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<div class="flex items-center gap-3 ml-2 border-l border-slate-200 pl-4">
+<button class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">登录</button>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-xl text-sm font-semibold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">注册</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-32 pb-20 px-6 overflow-hidden">
+<div class="absolute inset-0 -z-10">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-secondary/10 blur-[100px] rounded-full"></div>
+</div>
+<div class="max-w-5xl mx-auto text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-medium text-xs mb-8 border border-secondary-container/50">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+                2.0 版本现已发布：集成 AI 简历分析
+            </div>
+<h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-on-background mb-6 leading-[1.1]">
+                追踪每一次申请，<br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">优化每一次投递</span>
+</h1>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                一个帮助你发现岗位、管理进度、提升申请质量的 AI 求职助手。让数据驱动你的职业跃迁。
+            </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="w-full sm:w-auto bg-primary text-on-primary px-8 py-4 rounded-xl text-lg font-bold shadow-xl shadow-primary/25 hover:translate-y-[-2px] transition-all">
+                    开始免费使用
+                </button>
+<button class="w-full sm:w-auto bg-surface-container-high text-on-surface-variant px-8 py-4 rounded-xl text-lg font-semibold hover:bg-surface-container-highest transition-colors">
+                    观看演示视频
+                </button>
+</div>
+</div>
+</header>
+<!-- Dashboard Preview Section -->
+<section class="px-6 pb-24">
+<div class="max-w-6xl mx-auto relative">
+<div class="bg-surface-container-lowest p-2 rounded-[2rem] shadow-2xl shadow-blue-900/10 border border-outline-variant/20 relative z-10">
+<img alt="Dashboard Preview" class="w-full h-auto rounded-[1.75rem] shadow-inner" data-alt="Modern clean software dashboard interface showing job application analytics with colorful bar charts, sleek tables and a minimalist sidebar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbjYvpt-TYXX908jqc49o08RhcAxXVvprmhxrePqBF9tjQy44t3tFtDLKPRpLk3Mq7C6mOtlmSJOHxGNU6JW7WLyZxqlW8b28pZxekvmvt89qxuEtkc_2swNEwYOk1TiIVJgml06WKxCZA5VY7Mf95mNN97oQxqj78AXknx-x3A0hLHkGP3VEAUm_OfUJcg3kukDROKl8UuXWOLWgta-qFYpChO7ljdlFq1n0EYH8qdvBr9EeQn-puFjKUSUOJO5N3-QCLMYpIEFvR"/>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+<div class="absolute -bottom-12 -left-12 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -z-10"></div>
+</div>
+<div class="mt-16 text-center">
+<p class="text-sm font-semibold tracking-widest uppercase text-slate-400 mb-8">由数据驱动的求职者首选工具</p>
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale contrast-125">
+<span class="text-2xl font-black text-slate-900">LINKEDIN</span>
+<span class="text-2xl font-black text-slate-900">INDEED</span>
+<span class="text-2xl font-black text-slate-900">GLASSDOOR</span>
+<span class="text-2xl font-black text-slate-900">BOSS</span>
+<span class="text-2xl font-black text-slate-900">ZHILIAN</span>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-24 px-6 bg-surface-container-low/50">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16 text-left max-w-2xl">
+<h2 class="text-3xl md:text-4xl font-extrabold mb-4 text-on-background">告别手动记录，迎接智能求职</h2>
+<p class="text-on-surface-variant text-lg">通过 AI 深度集成，我们将繁杂的申请流程转化为清晰的数据闭环。</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Large Feature 1 -->
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/10 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
+<div class="max-w-md relative z-10">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</div>
+<h3 class="text-2xl font-bold mb-3">自动化岗位同步</h3>
+<p class="text-on-surface-variant leading-relaxed">一键从 LinkedIn、Indeed、Glassdoor 等全球平台抓取岗位信息。自动填充公司详情、薪资范围和 JD 要求，彻底告别复制粘贴。</p>
+</div>
+<div class="absolute bottom-0 right-0 w-1/2 translate-x-8 translate-y-8 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-[12rem]" data-icon="terminal">terminal</span>
+</div>
+</div>
+<!-- Small Feature 2 -->
+<div class="md:col-span-4 bg-primary p-8 rounded-[2rem] text-on-primary flex flex-col justify-between shadow-xl shadow-primary/20">
+<div>
+<div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="Ads_click">ads_click</span>
+</div>
+<h3 class="text-2xl font-bold mb-3">智能申请追踪</h3>
+<p class="text-primary-fixed-dim leading-relaxed">可视化的看板管理。AI 会根据面试邀请和反馈，自动移动你的申请状态，确保每个机会都在掌控之中。</p>
+</div>
+<div class="mt-8 flex gap-2">
+<div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[10px]">Ready</div>
+<div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[10px]">Sent</div>
+<div class="w-8 h-8 rounded-full bg-white/40 flex items-center justify-center text-[10px] text-primary">Interv</div>
+</div>
+</div>
+<!-- Small Feature 3 -->
+<div class="md:col-span-4 bg-surface-container-highest p-8 rounded-[2rem] border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="magic_button">magic_button</span>
+</div>
+<h3 class="text-2xl font-bold mb-3">AI 简历匹配</h3>
+<p class="text-on-surface-variant leading-relaxed">深度分析职位描述 (JD)，为你的简历提供关键词优化建议，显著提高通过 ATS 筛选的概率。</p>
+</div>
+<button class="mt-6 text-sm font-bold text-secondary flex items-center gap-1 group">
+                        立即匹配 <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Large Feature 4 -->
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-[2rem] border border-outline-variant/10 shadow-sm flex flex-col md:flex-row gap-8 items-center overflow-hidden">
+<div class="flex-1">
+<div class="w-12 h-12 bg-tertiary-container/10 text-tertiary-container rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+</div>
+<h3 class="text-2xl font-bold mb-3">求职数据可视化</h3>
+<p class="text-on-surface-variant leading-relaxed">多维度的胜率洞察。通过图表分析你的投递时间点、行业偏向及转化率，帮你找出成功背后的真实规律。</p>
+</div>
+<div class="flex-1 w-full bg-surface p-4 rounded-2xl border border-outline-variant/10">
+<div class="h-4 w-full bg-primary/10 rounded-full mb-3">
+<div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+</div>
+<div class="h-4 w-full bg-secondary/10 rounded-full mb-3">
+<div class="h-full bg-secondary rounded-full" style="width: 42%"></div>
+</div>
+<div class="h-4 w-full bg-tertiary-container/10 rounded-full">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="py-24 px-6 text-center">
+<div class="max-w-4xl mx-auto bg-slate-900 rounded-[3rem] p-12 md:p-20 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent"></div>
+<div class="relative z-10">
+<h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">准备好开启高效求职之旅了吗？</h2>
+<p class="text-slate-400 text-lg mb-10 max-w-xl mx-auto">加入 50,000+ 正在使用 ApplyPilot 的求职者，在更短的时间内拿到心仪的 Offer。</p>
+<button class="bg-white text-slate-900 px-10 py-4 rounded-xl text-lg font-bold hover:scale-105 active:scale-95 transition-all shadow-xl shadow-white/5">
+                    立即注册并免费开始
+                </button>
+<p class="mt-6 text-slate-500 text-sm">无需信用卡。永久免费版包含核心功能。</p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900">
+<div class="w-full max-w-7xl mx-auto flex flex-col items-center gap-8 py-16 px-6">
+<div class="flex flex-col md:flex-row justify-between w-full gap-8 border-b border-slate-200/50 pb-12">
+<div class="max-w-xs">
+<span class="text-2xl font-black tracking-tighter text-slate-900 mb-4 block">ApplyPilot</span>
+<p class="text-slate-500 text-sm leading-relaxed">让 AI 成为你求职路上的领航员，把复杂留给我们，把时间留给成长。</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+<div class="flex flex-col gap-4">
+<span class="text-slate-900 font-bold text-sm">产品</span>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">功能特性</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">价格方案</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">更新日志</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-slate-900 font-bold text-sm">资源</span>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">求职指南</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">简历模板</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">社区</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-slate-900 font-bold text-sm">公司</span>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">关于我们</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">加入我们</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">合作伙伴</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-slate-900 font-bold text-sm">支持</span>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">帮助中心</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">联系支持</a>
+<a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">API 文档</a>
+</div>
+</div>
+</div>
+<div class="w-full flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-normal tracking-wide text-slate-400 dark:text-slate-600">
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-slate-600 transition-colors" href="#">关于我们</a>
+<a class="text-slate-400 hover:text-slate-600 transition-colors" href="#">服务条款</a>
+<a class="text-slate-400 hover:text-slate-600 transition-colors" href="#">隐私政策</a>
+<a class="text-slate-400 hover:text-slate-600 transition-colors" href="#">联系支持</a>
+</div>
+<p>© 2024 ApplyPilot AI. 保留所有权利。</p>
+</div>
+</div>
+</footer>
+</body></html>
+
+<!-- 首页 - ApplyPilot AI 求职助手 -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#0054d6",
+                        "background": "#f8f9fc",
+                        "error": "#ba1a1a",
+                        "primary": "#0050cb",
+                        "on-surface": "#1a1c1e",
+                        "on-surface-variant": "#44474e",
+                        "outline": "#74777f",
+                        "surface-container": "#f0f2f7",
+                        "surface-container-low": "#f8f9fc",
+                        "surface-container-high": "#e2e2e6",
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "PingFang SC", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f8f9fc; }
+        .workbench-panel { background: white; border: 1px solid #e2e8f0; }
+        .step-active { color: #0050cb; border-left: 2px solid #0050cb; background: rgba(0, 80, 203, 0.04); }
+        .step-inactive { color: #64748b; border-left: 2px solid transparent; }
+        .section-divider { border-bottom: 1px solid #f1f5f9; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+<!-- Header -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-6 h-14 bg-white border-b border-slate-200 z-50">
+<div class="flex items-center gap-6">
+<span class="text-lg font-bold tracking-tight text-primary">ApplyPilot <span class="text-slate-400 font-normal ml-1">Workbench</span></span>
+<div class="h-4 w-px bg-slate-200"></div>
+<div class="flex gap-4">
+<a class="text-xs font-medium text-slate-500 hover:text-primary transition-colors" href="#">仪表盘</a>
+<a class="text-xs font-semibold text-primary" href="#">求职工作台</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+<span class="text-[11px] font-bold text-slate-600 uppercase">AI Engine Online</span>
+</div>
+<img alt="User" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBppZGLDPRYYQTnDZvDhLx72jsmTzUJW9uo1CzXlg_6XMMrf_HooRT3NfECOzudPjuRfhPLmxzv8NoIqOMENE439TCRtKMoumtMmP19IOS7_yXGLqSQfPCv8iD4_A4SALhdFoCG3g7TRxSMxzvqckaWTWQP11vm5fu9M3kYOoAkuhdUUUi92-K5Cw9pS9K7qCiCrlnJNNW7oMtosM9-5aaNXJMwtCk1JDPLB5IexAwbBXVyhWJxTE1sGCTXuPNwX8YRBTKLfQAJcsIJ"/>
+</div>
+</nav>
+<div class="flex pt-14 min-h-screen">
+<!-- Main Workbench Area -->
+<main class="flex-1 overflow-y-auto bg-[#f8f9fc] p-6 lg:ml-0">
+<div class="max-w-5xl mx-auto space-y-6">
+<!-- Level 1: Basic Info Bar -->
+<section class="workbench-panel rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">domain</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-on-surface">高级产品设计师 (AI 方向)</h1>
+<div class="flex items-center gap-3 text-xs text-slate-500">
+<span>ByteDance</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span>上海 · 杨浦</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-primary font-medium">LinkedIn 来源</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex bg-slate-100 p-1 rounded-lg">
+<button class="px-3 py-1 text-[11px] font-bold bg-white text-primary shadow-sm rounded-md">待优化</button>
+<button class="px-3 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700">已投递</button>
+<button class="px-3 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700">暂存</button>
+</div>
+<select class="text-xs border-slate-200 rounded-lg py-1.5 focus:ring-primary">
+<option>优先级：高</option>
+<option>优先级：中</option>
+<option>优先级：低</option>
+</select>
+</div>
+</section>
+<!-- Level 2: JD Analysis -->
+<section class="workbench-panel rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phase 01: JD 深度解析</h3>
+<span class="text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-bold">AI 已识别 12 个关键特征</span>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<h4 class="text-sm font-bold mb-3 flex items-center gap-2">核心职责</h4>
+<ul class="space-y-2">
+<li class="text-xs text-slate-600 flex gap-2"><span class="text-primary font-bold">01</span> AI 生产力工具核心链路设计，提示词工程。</li>
+<li class="text-xs text-slate-600 flex gap-2"><span class="text-primary font-bold">02</span> 探索非线性 UI 与生成式交互可能性。</li>
+<li class="text-xs text-slate-600 flex gap-2"><span class="text-primary font-bold">03</span> 构建并维护 AI 组件库规范。</li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold mb-3">技能要求 &amp; 关键词</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">LLM 原理</span>
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">RAG 框架</span>
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">Figma Variants</span>
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded border border-slate-200">多模态交互</span>
+<span class="px-2 py-1 bg-amber-50 text-amber-700 text-[10px] font-bold rounded border border-amber-200">加分：SaaS 成功案例</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Level 3: Match Analysis -->
+<section class="workbench-panel rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phase 02: 简历匹配诊断</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold">匹配得分:</span>
+<span class="text-lg font-black text-primary">92%</span>
+</div>
+</div>
+<div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="space-y-4">
+<h4 class="text-xs font-bold text-green-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> 匹配优势
+                        </h4>
+<ul class="text-xs space-y-2 text-slate-600 font-medium">
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-green-500 rounded-full mt-1.5 shrink-0"></span> 5年+ 工具类设计经验</li>
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-green-500 rounded-full mt-1.5 shrink-0"></span> 完备的设计系统实操背景</li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs font-bold text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">warning</span> 缺失项 / 风险
+                        </h4>
+<ul class="text-xs space-y-2 text-slate-600 font-medium">
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-error rounded-full mt-1.5 shrink-0"></span> RAG 框架技术理解未在简历体现</li>
+<li class="flex items-start gap-2"><span class="w-1 h-1 bg-error rounded-full mt-1.5 shrink-0"></span> 缺少针对“AI 幻觉”的交互方案说明</li>
+</ul>
+</div>
+<div class="bg-primary/5 rounded-lg p-4 flex flex-col justify-center">
+<p class="text-[11px] text-primary font-bold mb-2">AI 战略建议：</p>
+<p class="text-xs text-slate-600 italic leading-relaxed">
+                            "优先强化简历中关于‘动态组件库’与‘提示词引导系统’的部分，这是抵消技术理解缺失的最佳路径。"
+                        </p>
+</div>
+</div>
+</section>
+<!-- Level 4: Execution & Output Area -->
+<section class="workbench-panel rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-50/50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phase 03: 执行输出区</h3>
+<button class="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">refresh</span> 重新生成
+                    </button>
+</div>
+<div class="p-6 space-y-8">
+<!-- AI Bullet Refinement -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<h4 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">edit_square</span> 简历 Bullet 改写建议
+                            </h4>
+<button class="text-[10px] font-bold text-primary border border-primary/20 px-2 py-1 rounded bg-primary/5 hover:bg-primary/10 transition-all">一键应用到简历</button>
+</div>
+<div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+<p class="text-[10px] text-slate-400 mb-2 font-mono">ORIGINAL:</p>
+<p class="text-xs text-slate-400 line-through mb-3">负责设计系统的维护和组件更新。</p>
+<p class="text-[10px] text-primary mb-2 font-mono">REFINED BY AI:</p>
+<p class="text-xs text-slate-700 font-medium">主导构建了基于 Figma Variants 的 AI 专属动态组件库，支持生成式 UI 的非线性反馈交互，将产品交互响应感提升 40%。</p>
+</div>
+</div>
+<!-- Output Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="space-y-3">
+<h4 class="text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">mail</span> Cover Letter 预览</h4>
+<div class="bg-white border border-slate-200 rounded-lg p-4 h-40 overflow-y-auto text-xs text-slate-600 leading-relaxed font-label relative">
+                                尊敬的招聘经理：<br/><br/>
+                                我对字节跳动的高级产品设计师岗位非常感兴趣。我曾在多个 SaaS 项目中成功落地 AI 赋能功能，对于 RAG 框架下的生产力工具有深刻理解...
+                                <div class="sticky bottom-0 left-0 w-full h-8 bg-gradient-to-t from-white to-transparent"></div>
+</div>
+<button class="w-full py-2 bg-slate-800 text-white rounded-lg text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">content_copy</span> 复制文案
+                            </button>
+</div>
+<div class="space-y-3">
+<h4 class="text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">forum</span> 面试高频预测</h4>
+<div class="space-y-3">
+<div class="p-3 border border-slate-100 rounded-lg hover:border-primary/20 transition-all group">
+<p class="text-xs font-bold text-slate-700 group-hover:text-primary mb-1">如何定义 AI 产品的“愉悦感”交互？</p>
+<p class="text-[10px] text-slate-400">侧重于 LLM 响应时长的视觉占位与心理安慰策略。</p>
+</div>
+<div class="p-3 border border-slate-100 rounded-lg hover:border-primary/20 transition-all group">
+<p class="text-xs font-bold text-slate-700 group-hover:text-primary mb-1">请结合 RAG 谈谈数据隐私与体验的平衡。</p>
+<p class="text-[10px] text-slate-400">考察点：JD 提到的算法配合与数据反馈优化。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-12 py-6 border-t border-slate-200 flex flex-col items-center gap-2 opacity-50">
+<p class="text-[10px] font-medium text-slate-500">APPLYPILOT PROFESSIONAL WORKBENCH V2.4.1</p>
+<p class="text-[10px] text-slate-400">© 2024 AI Job Assistant. All data encrypted.</p>
+</footer>
+</main>
+<!-- Right Sidebar: Workflow Steps -->
+<aside class="w-72 bg-white border-l border-slate-200 sticky top-14 h-[calc(100vh-3.5rem)] hidden xl:block overflow-y-auto">
+<div class="p-6">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-400">Workflow Guide</span>
+</div>
+<nav class="space-y-1">
+<div class="step-active p-3 rounded-r-lg">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 1</span>
+<span class="text-xs font-bold">JD 自动化解析</span>
+</div>
+<p class="text-[10px] mt-1 opacity-70">提取 12 个关键技能点</p>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 2</span>
+<span class="text-xs font-medium">简历匹配度扫描</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 3</span>
+<span class="text-xs font-medium">简历 Bullet 增强</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 4</span>
+<span class="text-xs font-medium">生成个性化自荐信</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 5</span>
+<span class="text-xs font-medium">面试预测与模考</span>
+</div>
+</div>
+<div class="step-inactive p-3 hover:bg-slate-50 transition-colors cursor-pointer border-l-2 border-slate-200">
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-black opacity-40">STEP 6</span>
+<span class="text-xs font-medium">投递与状态追踪</span>
+</div>
+</div>
+</nav>
+<div class="mt-12 space-y-3">
+<button class="w-full py-3 bg-primary text-white rounded-xl font-bold text-xs shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:-translate-y-0.5 transition-all">
+                    标记为已优化
+                    <span class="material-symbols-outlined text-sm">verified</span>
+</button>
+<button class="w-full py-3 border border-slate-200 text-slate-600 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                    下载优化后简历
+                    <span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+<div class="mt-12 pt-6 border-t border-slate-100">
+<p class="text-[10px] font-bold text-slate-400 uppercase mb-4 tracking-tighter">Quick Attachments</p>
+<div class="space-y-2">
+<div class="flex items-center p-2 bg-slate-50 rounded border border-slate-100 cursor-pointer">
+<span class="material-symbols-outlined text-xs text-slate-400 mr-2">description</span>
+<span class="text-[10px] text-slate-600 truncate">JD_Official.pdf</span>
+</div>
+<div class="flex items-center p-2 bg-slate-50 rounded border border-slate-100 cursor-pointer">
+<span class="material-symbols-outlined text-xs text-slate-400 mr-2">attachment</span>
+<span class="text-[10px] text-slate-600 truncate">My_Resume_V5.pdf</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>
+
+<!-- 岗位详情 AI 工作台 (V2) - ApplyPilot Agent -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#0054d6",
+                        "background": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-surface": "#141b2b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001849",
+                        "primary": "#0050cb",
+                        "surface-dim": "#d3daef",
+                        "on-background": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-low": "#f1f3ff",
+                        "surface-container-high": "#e1e8fd",
+                        "on-surface-variant": "#424656",
+                        "outline": "#727687",
+                        "on-secondary-container": "#294487",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#cc4204",
+                        "tertiary-fixed": "#ffdbd0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e9edff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c2c6d8",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dae1ff",
+                        "on-secondary-fixed-variant": "#284386",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "tertiary": "#a33200",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-container-highest": "#dce2f7",
+                        "primary-fixed": "#dae1ff",
+                        "inverse-primary": "#b3c5ff",
+                        "secondary-container": "#9bb4fe",
+                        "secondary": "#425ca0",
+                        "on-tertiary-fixed": "#390c00",
+                        "primary-container": "#0066ff",
+                        "on-primary-container": "#f8f7ff",
+                        "surface": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#293040",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#001849",
+                        "on-tertiary-container": "#fff6f4",
+                        "surface-variant": "#dce2f7"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "PingFang SC", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "sans-serif"],
+                        "label": ["Inter", "PingFang SC", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .status-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .toast-slide-in {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col gap-2 p-4 h-screen w-64 border-r border-slate-200/50 bg-slate-50 sticky top-0">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 leading-none">ApplyPilot</h1>
+<p class="text-[10px] text-slate-500 font-medium tracking-widest mt-1 uppercase">智能求职助手</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                仪表盘
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined">work</span>
+                岗位列表
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined">ads_click</span>
+                申请追踪
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                数据统计
+            </a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white text-blue-600 shadow-sm rounded-lg text-sm font-semibold ring-2 ring-blue-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">source</span>
+                情报看板
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200/50">
+<button class="w-full py-3 px-4 bg-primary text-white rounded-xl font-semibold text-sm shadow-md shadow-primary/10 hover:shadow-lg hover:shadow-primary/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                开始新申请
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 w-full h-16 flex justify-between items-center px-8 bg-white/80 backdrop-blur-md border-b border-slate-200/50 shadow-sm shadow-blue-900/5">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold tracking-tighter text-slate-900">岗位情报中心</h2>
+<span class="h-4 w-[1px] bg-slate-200"></span>
+<p class="text-xs text-on-surface-variant font-medium">Discovery &amp; Intelligence</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group hidden md:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-xs w-48 focus:ring-2 focus:ring-primary/20 focus:w-64 transition-all" placeholder="搜索情报源..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-slate-200 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPOXqSeU7cntXFzPug4IIsKA--hAkE1Cql6f7y_mysnkeM0gRVKU_xZvzV0Zn-TItZadO3iG5YS-PJrP77BHrm4iRwHeExuvkPwNEnN2I7UhXCmuSvKHH9TypKUSLbmAX1CG1Pu_vfGr_RWWM96kBLyc1zFhLK29e-EN2NWxyoudRzzSYnJWRrd-hsq163xSol4UHdP-LUGgjwFKPuB0oMc3gIdNK3DY1bWnVxJ5w-kI7VWHEjsJs8XyONo63yk4CN6ZoqgKhXijF6"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-7xl mx-auto w-full space-y-8">
+<!-- Hero Statistics Section -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between group hover:border-primary/20 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">7D Total</span>
+</div>
+<div>
+<p class="text-2xl font-black text-slate-900 tracking-tight">842</p>
+<p class="text-sm text-on-surface-variant mt-1">近 7 天新增岗位总数</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between group hover:border-primary/20 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">auto_clean</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Global Dedup</span>
+</div>
+<div>
+<p class="text-2xl font-black text-slate-900 tracking-tight">42.8%</p>
+<p class="text-sm text-on-surface-variant mt-1">全网抓取去重率</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between group hover:border-primary/20 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Daily New</span>
+</div>
+<div>
+<p class="text-2xl font-black text-slate-900 tracking-tight">128</p>
+<p class="text-sm text-on-surface-variant mt-1">今日新增岗位数</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between group hover:border-primary/20 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-slate-50 text-slate-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Health</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-emerald-500 rounded-full status-pulse"></span>
+<p class="text-2xl font-black text-slate-900 tracking-tight">运行正常</p>
+</div>
+<p class="text-sm text-on-surface-variant mt-1">4个来源实时同步中</p>
+</div>
+</div>
+</section>
+<!-- Source Cards Section -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="space-y-1">
+<h3 class="text-lg font-bold text-slate-900">情报同步源</h3>
+<p class="text-sm text-slate-500">监控并从以下渠道获取高价值岗位情报</p>
+</div>
+<button class="bg-primary text-white px-5 py-2.5 rounded-2xl font-semibold text-sm flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-base">add_circle</span>
+                        新增情报源
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- LinkedIn Card -->
+<div class="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-start justify-between mb-6">
+<div class="flex gap-4">
+<div class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 text-lg">LinkedIn</h4>
+<div class="flex items-center gap-1.5 mt-1">
+<div class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>
+<span class="text-[10px] text-emerald-600 font-bold uppercase">实时同步</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Quality Score</p>
+<p class="text-xl font-black text-blue-600">4.8/5.0</p>
+</div>
+</div>
+<!-- Mini Trend Chart Placeholder -->
+<div class="h-12 w-full bg-blue-50/30 rounded-lg mb-6 flex items-end px-2 gap-1 overflow-hidden">
+<div class="flex-1 bg-blue-100 rounded-t-sm" style="height: 40%"></div>
+<div class="flex-1 bg-blue-200 rounded-t-sm" style="height: 60%"></div>
+<div class="flex-1 bg-blue-100 rounded-t-sm" style="height: 35%"></div>
+<div class="flex-1 bg-blue-300 rounded-t-sm" style="height: 85%"></div>
+<div class="flex-1 bg-blue-400 rounded-t-sm" style="height: 70%"></div>
+<div class="flex-1 bg-blue-600 rounded-t-sm" style="height: 95%"></div>
+<div class="flex-1 bg-blue-200 rounded-t-sm" style="height: 45%"></div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-500">活跃度趋势</span>
+<span class="text-emerald-600 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                    +12%
+                                </span>
+</div>
+<div class="flex items-center justify-between text-xs border-t border-slate-50 pt-2">
+<span class="text-slate-500">今日获取</span>
+<span class="font-bold text-slate-900">+48 岗位</span>
+</div>
+</div>
+<button class="w-full py-3 bg-slate-50 hover:bg-slate-100 text-slate-900 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">analytics</span>
+                            查看深度报告
+                        </button>
+</div>
+<!-- Company Portal Card -->
+<div class="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-start justify-between mb-6">
+<div class="flex gap-4">
+<div class="w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">apartment</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 text-lg">公司官网</h4>
+<div class="flex items-center gap-1.5 mt-1">
+<div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+<span class="text-[10px] text-blue-600 font-bold uppercase">自动爬取</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Quality Score</p>
+<p class="text-xl font-black text-slate-900">4.9/5.0</p>
+</div>
+</div>
+<!-- Mini Trend Chart -->
+<div class="h-12 w-full bg-slate-50 rounded-lg mb-6 flex items-end px-2 gap-1 overflow-hidden">
+<div class="flex-1 bg-slate-200 rounded-t-sm" style="height: 30%"></div>
+<div class="flex-1 bg-slate-300 rounded-t-sm" style="height: 25%"></div>
+<div class="flex-1 bg-slate-400 rounded-t-sm" style="height: 40%"></div>
+<div class="flex-1 bg-slate-500 rounded-t-sm" style="height: 35%"></div>
+<div class="flex-1 bg-slate-600 rounded-t-sm" style="height: 50%"></div>
+<div class="flex-1 bg-slate-800 rounded-t-sm" style="height: 45%"></div>
+<div class="flex-1 bg-slate-900 rounded-t-sm" style="height: 60%"></div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-500">活跃度趋势</span>
+<span class="text-emerald-600 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                    +5%
+                                </span>
+</div>
+<div class="flex items-center justify-between text-xs border-t border-slate-50 pt-2">
+<span class="text-slate-500">今日获取</span>
+<span class="font-bold text-slate-900">+12 岗位</span>
+</div>
+</div>
+<button class="w-full py-3 bg-slate-50 hover:bg-slate-100 text-slate-900 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">settings</span>
+                            抓取策略配置
+                        </button>
+</div>
+<!-- Greenhouse Card -->
+<div class="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-start justify-between mb-6">
+<div class="flex gap-4">
+<div class="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 text-lg">Greenhouse</h4>
+<div class="flex items-center gap-1.5 mt-1">
+<div class="w-1.5 h-1.5 bg-slate-400 rounded-full"></div>
+<span class="text-[10px] text-slate-600 font-bold uppercase">API 连接</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Quality Score</p>
+<p class="text-xl font-black text-emerald-600">4.2/5.0</p>
+</div>
+</div>
+<!-- Mini Trend Chart -->
+<div class="h-12 w-full bg-emerald-50 rounded-lg mb-6 flex items-end px-2 gap-1 overflow-hidden">
+<div class="flex-1 bg-emerald-100 rounded-t-sm" style="height: 50%"></div>
+<div class="flex-1 bg-emerald-200 rounded-t-sm" style="height: 55%"></div>
+<div class="flex-1 bg-emerald-100 rounded-t-sm" style="height: 45%"></div>
+<div class="flex-1 bg-emerald-300 rounded-t-sm" style="height: 40%"></div>
+<div class="flex-1 bg-emerald-400 rounded-t-sm" style="height: 35%"></div>
+<div class="flex-1 bg-emerald-500 rounded-t-sm" style="height: 30%"></div>
+<div class="flex-1 bg-emerald-200 rounded-t-sm" style="height: 25%"></div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-500">活跃度趋势</span>
+<span class="text-slate-400 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">horizontal_rule</span>
+                                    稳定
+                                </span>
+</div>
+<div class="flex items-center justify-between text-xs border-t border-slate-50 pt-2">
+<span class="text-slate-500">今日获取</span>
+<span class="font-bold text-slate-900">+5 岗位</span>
+</div>
+</div>
+<button class="w-full py-3 bg-slate-50 hover:bg-slate-100 text-slate-900 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">link</span>
+                            管理集成连接
+                        </button>
+</div>
+</div>
+</section>
+<!-- Hot Jobs Preview Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-lg font-bold text-slate-900">近期热门抓取岗位</h3>
+<p class="text-xs text-slate-500 mt-1">基于您的技能画像匹配的最高热度岗位</p>
+</div>
+<button class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+                            全部岗位情报 <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="group flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+<div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h5 class="font-bold text-slate-900 truncate">Senior Frontend Engineer</h5>
+<span class="px-1.5 py-0.5 bg-blue-50 text-blue-600 text-[10px] font-bold rounded uppercase">Trending</span>
+</div>
+<p class="text-xs text-slate-500 flex items-center gap-2">
+<span>Tiktok</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span>Singapore (Remote)</span>
+</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-xs font-bold text-slate-900">120+ 申请</p>
+<p class="text-[10px] text-slate-400 mt-0.5">3 小时前抓取</p>
+</div>
+</div>
+<div class="group flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+<div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h5 class="font-bold text-slate-900 truncate">Product Designer (AI Focus)</h5>
+<span class="px-1.5 py-0.5 bg-emerald-50 text-emerald-600 text-[10px] font-bold rounded uppercase">Hot</span>
+</div>
+<p class="text-xs text-slate-500 flex items-center gap-2">
+<span>OpenAI</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span>San Francisco</span>
+</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-xs font-bold text-slate-900">450+ 申请</p>
+<p class="text-[10px] text-slate-400 mt-0.5">5 小时前抓取</p>
+</div>
+</div>
+<div class="group flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+<div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<h5 class="font-bold text-slate-900 truncate">Software Engineer Intern</h5>
+<span class="px-1.5 py-0.5 bg-amber-50 text-amber-600 text-[10px] font-bold rounded uppercase">New</span>
+</div>
+<p class="text-xs text-slate-500 flex items-center gap-2">
+<span>Ant Group</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span>Hangzhou</span>
+</p>
+</div>
+<div class="text-right shrink-0">
+<p class="text-xs font-bold text-slate-900">新发布</p>
+<p class="text-[10px] text-slate-400 mt-0.5">1 小时前抓取</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Log -->
+<div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-lg font-bold text-slate-900">实时情报流</h3>
+<div class="flex gap-1">
+<div class="w-1.5 h-1.5 bg-emerald-500 rounded-full status-pulse"></div>
+</div>
+</div>
+<div class="space-y-6 flex-1">
+<div class="flex items-start gap-4 group">
+<div class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></div>
+<div class="flex-1 pb-4 border-b border-slate-50">
+<h5 class="text-xs font-bold text-slate-900">LinkedIn 同步成功</h5>
+<p class="text-[10px] text-slate-500 mt-1 line-clamp-2">抓取 48 个职位，24 个高度匹配，已智能入库。</p>
+<span class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter mt-2 block">10 mins ago</span>
+</div>
+</div>
+<div class="flex items-start gap-4 group">
+<div class="w-2 h-2 rounded-full bg-blue-500 mt-2 shrink-0"></div>
+<div class="flex-1 pb-4 border-b border-slate-50">
+<h5 class="text-xs font-bold text-slate-900">跨平台去重引擎</h5>
+<p class="text-[10px] text-slate-500 mt-1">发现 12 个重复职位描述，已自动合并为单一情报点。</p>
+<span class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter mt-2 block">25 mins ago</span>
+</div>
+</div>
+<div class="flex items-start gap-4 group">
+<div class="w-2 h-2 rounded-full bg-amber-500 mt-2 shrink-0"></div>
+<div class="flex-1">
+<h5 class="text-xs font-bold text-slate-900">API 连接波动</h5>
+<p class="text-[10px] text-slate-500 mt-1">Handshake 响应变慢，系统已自动切换至缓存优先模式。</p>
+<span class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter mt-2 block">1 hour ago</span>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-2 text-xs font-bold text-slate-400 hover:text-primary transition-colors border-t border-slate-50 pt-4">查看历史日志</button>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-auto py-12 border-t border-slate-100 bg-slate-50">
+<div class="w-full max-w-7xl mx-auto flex flex-col items-center gap-6 px-6 text-center">
+<div class="flex items-center gap-8 text-xs font-normal tracking-wide text-slate-400">
+<a class="hover:text-blue-600 transition-colors" href="#">关于我们</a>
+<a class="hover:text-blue-600 transition-colors" href="#">服务条款</a>
+<a class="hover:text-blue-600 transition-colors" href="#">隐私政策</a>
+<a class="hover:text-blue-600 transition-colors" href="#">联系支持</a>
+</div>
+<p class="text-[10px] font-medium text-slate-400 tracking-widest uppercase">© 2024 ApplyPilot AI. 保留所有权利。</p>
+</div>
+</footer>
+</main>
+</div>
+<!-- Real-time Sync Toast -->
+<div class="fixed bottom-8 right-8 z-[100] toast-slide-in">
+<div class="bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 border border-white/10 glass-effect">
+<div class="w-8 h-8 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-lg status-pulse">sync</span>
+</div>
+<div>
+<p class="text-sm font-bold">LinkedIn 来源同步成功</p>
+<p class="text-xs text-slate-400 mt-0.5">获取了 24 个新的匹配岗位</p>
+</div>
+<button class="ml-4 text-slate-500 hover:text-white transition-colors" onclick="this.parentElement.parentElement.remove()">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+</body></html>
+
+<!-- 岗位发现与来源管理 (V2) - ApplyPilot Agent -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#0054d6",
+              "background": "#f8f9fb",
+              "error": "#ba1a1a",
+              "primary-fixed-dim": "#b3c5ff",
+              "on-surface": "#1a1c1e",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#001849",
+              "primary": "#0050cb",
+              "surface-dim": "#d3daef",
+              "on-background": "#1a1c1e",
+              "inverse-on-surface": "#edf0ff",
+              "surface-container-low": "#ffffff",
+              "surface-container-high": "#f1f3f9",
+              "on-surface-variant": "#44474e",
+              "outline": "#74777f",
+              "on-secondary-container": "#294487",
+              "error-container": "#ffdad6",
+              "tertiary-container": "#cc4204",
+              "tertiary-fixed": "#ffdbd0",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "surface-container": "#f8f9fb",
+              "on-primary": "#ffffff",
+              "outline-variant": "#c4c6cf",
+              "secondary-fixed-dim": "#b3c5ff",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#dae1ff",
+              "on-secondary-fixed-variant": "#284386",
+              "tertiary-fixed-dim": "#ffb59d",
+              "on-tertiary-fixed-variant": "#832600",
+              "tertiary": "#a33200",
+              "on-primary-fixed-variant": "#003fa4",
+              "surface-container-highest": "#e2e2e6",
+              "primary-fixed": "#dae1ff",
+              "inverse-primary": "#b3c5ff",
+              "secondary-container": "#9bb4fe",
+              "secondary": "#425ca0",
+              "on-tertiary-fixed": "#390c00",
+              "primary-container": "#0066ff",
+              "on-primary-container": "#f8f7ff",
+              "surface": "#f8f9fb",
+              "on-error": "#ffffff",
+              "inverse-surface": "#2e3033",
+              "surface-bright": "#f8f9fb",
+              "on-secondary-fixed": "#001849",
+              "on-tertiary-container": "#fff6f4",
+              "surface-variant": "#e1e2ec"
+            },
+            fontFamily: {
+              "headline": ["Inter", "PingFang SC", "sans-serif"],
+              "body": ["Inter", "PingFang SC", "sans-serif"],
+              "label": ["Inter", "PingFang SC", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body { font-family: 'Inter', 'PingFang SC', sans-serif; }
+      .linear-border { border: 1px solid rgba(0,0,0,0.06); }
+      .linear-shadow { box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.03); }
+      .clip-funnel-1 { clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%); }
+      .clip-funnel-2 { clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%); }
+      .clip-funnel-3 { clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary/10 selection:text-primary overflow-hidden">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col gap-2 p-4 h-screen w-64 border-r border-slate-200/50 bg-white z-50">
+<div class="px-2 py-6">
+<h1 class="text-lg font-black text-slate-900 tracking-tighter flex items-center gap-2">
+<span class="w-6 h-6 bg-primary rounded-lg flex items-center justify-center text-[14px] text-white">A</span>
+                ApplyPilot
+            </h1>
+<p class="text-[10px] text-slate-400 font-medium uppercase tracking-widest mt-1">智能求职 Agent</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-100 text-slate-900 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">概览</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="work">work</span>
+<span class="text-sm font-medium">岗位发现</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="Ads_click">ads_click</span>
+<span class="text-sm font-medium">投递追踪</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_fix_high">auto_fix_high</span>
+<span class="text-sm font-medium">简历优化</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-100">
+<button class="w-full py-2.5 px-4 bg-primary text-on-primary rounded-lg font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all linear-shadow">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                投递新岗位
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col overflow-y-auto bg-surface relative">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full flex justify-between items-center px-8 h-14 bg-white/80 backdrop-blur-md border-b border-slate-200/50 z-40">
+<div class="flex items-center gap-4">
+<div class="text-xs font-medium text-slate-400">仪表盘 / 概览</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+</span>
+<input class="pl-9 pr-4 py-1 bg-slate-100 border-none rounded-md text-xs w-48 focus:ring-1 focus:ring-primary/20 transition-all" placeholder="跳转到..." type="text"/>
+</div>
+<button class="text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<img alt="User" class="w-7 h-7 rounded-full border border-slate-200 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCduGTagzpVKH_s5vnXOI3pRdb6DNOvDLOcwzSw5Z46nbugzUXqV3BMOahscHGlJSfBXVT4NuTaYpMl--3M1dtBdUzy9NY1txXJJ4rIU8D2ORISf2mt8wR5Hd4LC8cU8TJLA7EQI2pz7yLNzAV_KY39GJpuUZEvWUPzcuACAbvxF4XofinzofhGraHTZ6na8mPKZl4S57SPYE3IxWmolEA-7iP_J41fTiL6Uq_3f3i0-BWgn-pHVPo9vbjNxzYNvqNH_A4klago9mpl"/>
+</div>
+</header>
+<div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+<!-- AI Priority Action -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-gradient-to-br from-[#1a1c1e] to-[#2e3033] p-6 rounded-2xl linear-shadow text-white relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-2 py-0.5 bg-primary text-[10px] font-bold rounded uppercase tracking-wider">今日建议动作</span>
+<span class="text-xs text-slate-400">ApplyPilot 已为你准备好 3 项关键任务</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-white/5 border border-white/10 p-4 rounded-xl hover:bg-white/10 transition-all cursor-pointer group/item">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="rocket_launch">rocket_launch</span>
+<span class="text-[10px] text-primary font-bold">高匹配 98%</span>
+</div>
+<p class="text-sm font-bold mb-1">立即投递：字节跳动 - 资深产品</p>
+<p class="text-[11px] text-slate-400">2 小时前发布，符合你的技能栈，建议今天内完成投递。</p>
+</div>
+<div class="bg-white/5 border border-white/10 p-4 rounded-xl hover:bg-white/10 transition-all cursor-pointer group/item">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-amber-400 text-[20px]" data-icon="edit_note">edit_note</span>
+<span class="text-[10px] text-amber-400 font-bold">急需优化</span>
+</div>
+<p class="text-sm font-bold mb-1">优化简历：针对“美团”岗位</p>
+<p class="text-[11px] text-slate-400">AI 发现你的项目描述缺少“数据驱动”关键词，点击自动补全。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Todo List Card -->
+<div class="bg-white p-6 rounded-2xl linear-border linear-shadow flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400" data-icon="checklist">checklist</span>
+                            Workflow 待办
+                        </h3>
+<span class="text-[10px] font-bold text-slate-400">4 / 6 已完成</span>
+</div>
+<div class="flex-1 space-y-3">
+<div class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer group">
+<div class="w-5 h-5 border-2 border-slate-200 rounded flex items-center justify-center group-hover:border-primary transition-colors"></div>
+<span class="text-xs text-slate-600">完成腾讯二面面试复盘报告</span>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer group">
+<div class="w-5 h-5 border-2 border-slate-200 rounded flex items-center justify-center group-hover:border-primary transition-colors"></div>
+<span class="text-xs text-slate-600">预约阿里 HR 确认面试时间</span>
+</div>
+<div class="flex items-center gap-3 p-2 opacity-50">
+<div class="w-5 h-5 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="check">check</span>
+</div>
+<span class="text-xs text-slate-600 line-through">更新期望薪资范围</span>
+</div>
+</div>
+<button class="mt-4 text-[11px] font-bold text-primary hover:underline text-left">
+                        + 添加新待办
+                    </button>
+</div>
+</section>
+<!-- KPI Row -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<div class="bg-white p-4 rounded-xl border border-slate-100 linear-shadow hover:translate-y-[-2px] transition-all">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">总申请数</p>
+<div class="flex items-end justify-between">
+<p class="text-xl font-black text-slate-900 leading-none">156</p>
+<span class="text-[10px] font-bold text-green-500 flex items-center">
+<span class="material-symbols-outlined text-[12px]" data-icon="trending_up">trending_up</span>
+                            12%
+                        </span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-100 linear-shadow hover:translate-y-[-2px] transition-all">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">面试数</p>
+<div class="flex items-end justify-between">
+<p class="text-xl font-black text-slate-900 leading-none">12</p>
+<span class="text-[10px] font-bold text-green-500 flex items-center">
+<span class="material-symbols-outlined text-[12px]" data-icon="trending_up">trending_up</span>
+                            2
+                        </span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-100 linear-shadow hover:translate-y-[-2px] transition-all">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">拒绝数</p>
+<div class="flex items-end justify-between">
+<p class="text-xl font-black text-slate-900 leading-none">45</p>
+<span class="text-[10px] font-bold text-slate-400 flex items-center">持平</span>
+</div>
+</div>
+<div class="bg-primary/5 p-4 rounded-xl border border-primary/20 linear-shadow hover:translate-y-[-2px] transition-all">
+<p class="text-[10px] font-bold text-primary uppercase tracking-wider mb-1">Offer</p>
+<div class="flex items-end justify-between">
+<p class="text-xl font-black text-slate-900 leading-none">2</p>
+<span class="text-[10px] font-bold text-primary">+1</span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-100 linear-shadow hover:translate-y-[-2px] transition-all">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">即将截止</p>
+<div class="flex items-end justify-between">
+<p class="text-xl font-black text-slate-900 leading-none">8</p>
+<span class="text-[10px] font-bold text-amber-500">需关注</span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-100 linear-shadow hover:translate-y-[-2px] transition-all">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">今日新增</p>
+<div class="flex items-end justify-between">
+<p class="text-xl font-black text-slate-900 leading-none">24</p>
+<span class="text-[10px] font-bold text-green-500 flex items-center">
+<span class="material-symbols-outlined text-[12px]" data-icon="arrow_upward">arrow_upward</span>
+                            5
+                        </span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Area: Trends -->
+<div class="lg:col-span-8 space-y-6">
+<div class="bg-white p-6 rounded-2xl linear-border linear-shadow">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="insights">insights</span>
+                                申请趋势及 AI 洞察
+                            </h3>
+<div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
+<button class="px-3 py-1 text-[10px] font-bold bg-white rounded shadow-sm">周</button>
+<button class="px-3 py-1 text-[10px] font-bold text-slate-500">月</button>
+</div>
+</div>
+<div class="h-48 relative flex items-end justify-between px-8 mb-4 border-b border-slate-50">
+<!-- Visual Bars -->
+<div class="flex flex-col items-center gap-2 w-16 group">
+<div class="w-8 bg-slate-100 rounded-t-lg h-24 group-hover:bg-slate-200 transition-all"></div>
+<span class="text-[10px] font-medium text-slate-400">W1</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-16 group relative">
+<div class="w-8 bg-slate-100 rounded-t-lg h-32 group-hover:bg-slate-200 transition-all"></div>
+<span class="text-[10px] font-medium text-slate-400">W2</span>
+<!-- AI Label -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] px-2 py-1 rounded-full whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                                    简历大改版，转化率提升
+                                </div>
+</div>
+<div class="flex flex-col items-center gap-2 w-16 group relative">
+<div class="w-8 bg-slate-100 rounded-t-lg h-28 group-hover:bg-slate-200 transition-all"></div>
+<span class="text-[10px] font-medium text-slate-400">W3</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-16 group relative">
+<div class="w-8 bg-primary/20 border-t-2 border-primary rounded-t-lg h-40 group-hover:bg-primary/30 transition-all"></div>
+<span class="text-[10px] font-bold text-primary">本周</span>
+<!-- AI Insight Pulse -->
+<div class="absolute -top-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rounded-full animate-ping opacity-20"></div>
+<div class="absolute -top-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-white"></div>
+</div>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="auto_awesome">auto_awesome</span>
+<p class="text-[11px] text-slate-600 leading-relaxed">
+<span class="font-bold text-slate-900">AI 洞察：</span> 
+                                本周活跃度达到历史新高。数据表明周二和周四下午 2:00 投递的响应率比其他时段高出 <span class="text-primary font-bold">24%</span>。建议保持投递节奏。
+                            </p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl linear-border linear-shadow">
+<h3 class="text-sm font-bold mb-6">求职转化漏斗</h3>
+<div class="flex items-center gap-1 h-20 mb-4">
+<div class="flex-[4] bg-primary h-full rounded-l-lg flex items-center justify-center text-white clip-funnel-1">
+<div class="text-center">
+<p class="text-[9px] opacity-70 font-bold uppercase">收藏</p>
+<p class="text-lg font-black">412</p>
+</div>
+</div>
+<div class="flex-[3] bg-primary/80 h-full flex items-center justify-center text-white clip-funnel-2">
+<div class="text-center">
+<p class="text-[9px] opacity-70 font-bold uppercase">申请</p>
+<p class="text-lg font-black">156</p>
+</div>
+</div>
+<div class="flex-[2] bg-primary/60 h-full flex items-center justify-center text-white clip-funnel-3">
+<div class="text-center">
+<p class="text-[9px] opacity-70 font-bold uppercase">面试</p>
+<p class="text-lg font-black">12</p>
+</div>
+</div>
+<div class="flex-[1] bg-primary/40 h-full rounded-r-lg flex items-center justify-center text-white">
+<div class="text-center">
+<p class="text-[9px] opacity-70 font-bold uppercase">Offer</p>
+<p class="text-lg font-black">2</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 px-2">
+<p class="text-[9px] font-bold text-center text-slate-400">资源库</p>
+<p class="text-[9px] font-bold text-center text-slate-400">投递率 38%</p>
+<p class="text-[9px] font-bold text-center text-slate-400">面试率 7.6%</p>
+<p class="text-[9px] font-bold text-center text-slate-400">录取率 16.7%</p>
+</div>
+</div>
+</div>
+<!-- Right Area: Recent Activity -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-white p-6 rounded-2xl linear-border linear-shadow">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400" data-icon="history">history</span>
+                                最近活动
+                            </h3>
+<button class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors">查看全部</button>
+</div>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-slate-100">
+<!-- Activity Item with Status Edit -->
+<div class="relative pl-8 group">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border-4 border-blue-500 rounded-full z-10"></div>
+<div class="flex flex-col gap-1">
+<p class="text-[11px] font-bold text-slate-900">投递简历至 腾讯</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400">10 分钟前</span>
+<span class="text-[10px] px-1.5 py-0.5 bg-blue-50 text-blue-600 rounded font-medium flex items-center gap-1 cursor-pointer hover:bg-blue-100 transition-all border border-blue-100">
+                                            待确认
+                                            <span class="material-symbols-outlined text-[12px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</span>
+</div>
+</div>
+</div>
+<div class="relative pl-8 group">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border-4 border-amber-400 rounded-full z-10"></div>
+<div class="flex flex-col gap-1">
+<p class="text-[11px] font-bold text-slate-900">简历通过 阿里巴巴</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400">2 小时前</span>
+<span class="text-[10px] px-1.5 py-0.5 bg-amber-50 text-amber-600 rounded font-medium flex items-center gap-1 cursor-pointer hover:bg-amber-100 transition-all border border-amber-100">
+                                            面试中
+                                            <span class="material-symbols-outlined text-[12px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</span>
+</div>
+</div>
+</div>
+<div class="relative pl-8 group">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border-4 border-slate-200 rounded-full z-10"></div>
+<div class="flex flex-col gap-1">
+<p class="text-[11px] font-bold text-slate-900">加入收藏库 美团</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400">昨天 18:30</span>
+<span class="text-[10px] px-1.5 py-0.5 bg-slate-50 text-slate-500 rounded font-medium flex items-center gap-1 cursor-pointer hover:bg-slate-200 transition-all border border-slate-200">
+                                            已收藏
+                                            <span class="material-symbols-outlined text-[12px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</span>
+</div>
+</div>
+</div>
+<div class="relative pl-8 group">
+<div class="absolute left-0 top-1 w-[22px] h-[22px] bg-white border-4 border-red-500 rounded-full z-10"></div>
+<div class="flex flex-col gap-1">
+<p class="text-[11px] font-bold text-slate-900">投递结束 小米</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400">2 天前</span>
+<span class="text-[10px] px-1.5 py-0.5 bg-red-50 text-red-600 rounded font-medium flex items-center gap-1 cursor-pointer hover:bg-red-100 transition-all border border-red-100">
+                                            流程关闭
+                                            <span class="material-symbols-outlined text-[12px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Small Tips Card -->
+<div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-[20px] text-blue-600" data-icon="lightbulb">lightbulb</span>
+<div>
+<p class="text-[11px] font-bold text-blue-900 mb-1">Agent 小贴士</p>
+<p class="text-[10px] text-blue-700 leading-relaxed">
+                                    你投递的“产品经理”岗位通常需要 3-5 个工作日反馈。在此期间，建议尝试投递 2 个类似的运营岗位作为备选。
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4 px-8 py-8 border-t border-slate-100 bg-white mt-8">
+<p class="text-[10px] font-medium text-slate-400">© 2024 ApplyPilot AI. 智能求职引擎驱动。</p>
+<div class="flex gap-6">
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors" href="#">状态更新</a>
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors" href="#">帮助中心</a>
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors" href="#">隐私政策</a>
+</div>
+</footer>
+</main>
+</div>
+</body></html>
+
+<!-- 总览仪表盘 (V2) - ApplyPilot Agent -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6366f1",
+                        "on-primary": "#ffffff",
+                        "background": "#f8fafc",
+                        "surface": "#ffffff",
+                        "on-surface": "#0f172a",
+                        "on-surface-variant": "#64748b",
+                        "outline-variant": "#e2e8f0",
+                        "success": "#22c55e",
+                        "warning": "#f59e0b",
+                        "error": "#ef4444"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "PingFang SC", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', 'PingFang SC', sans-serif; }
+        .stripe-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.2s ease;
+        }
+        .stripe-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex flex-col gap-2 p-6 h-screen w-64 border-r border-outline-variant bg-white sticky top-0">
+<div class="flex flex-col mb-10 px-2">
+<span class="text-xl font-bold text-primary tracking-tight">ApplyPilot</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-widest opacity-60">Insight Dashboard</span>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">仪表盘</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="text-sm font-medium">岗位列表</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="Ads_click">ads_click</span>
+<span class="text-sm font-medium">申请追踪</span>
+</a>
+<!-- Active State: 数据统计 -->
+<a class="flex items-center gap-3 px-3 py-2 bg-indigo-50 text-primary rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="text-sm font-semibold">数据统计</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-slate-50 hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="source">source</span>
+<span class="text-sm font-medium">来源管理</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold shadow-sm hover:opacity-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+            开始新申请
+        </button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full flex justify-between items-center px-8 h-16 bg-white/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-sm">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-slate-50 border border-outline-variant rounded-lg py-1.5 pl-10 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="搜索面试或公司..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-slate-50 transition-colors rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkjrzXv-NIkME0tnasV9xld8XSiXRaGh47OI9uP13hpD5fSFI4iM6_3jRz3gzO6OJ-m9Cl7hmFpe-l0R2JHUZ9lZD7mjYFskSbTdqK3tmJX5rqvYYNCE5r_SagFz0mX-FzoAy0mSYg4e0rtUtx9hli2ysBrkYPCVfwo8rMpoLR6OjU999iFHllE-mcQsS7vF5JR70-kF_9dxQW5XxF8Q3GUnlCYVRoeuxYU8FPVhu-_8P87SA8MkVLZmmHkviQcuvWC1oQ0wjxi88c"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-6">
+<div>
+<h1 class="text-2xl font-bold text-on-surface tracking-tight">求职决策支持</h1>
+<p class="text-on-surface-variant text-sm mt-1">基于 AI 算法的求职效能分析与策略建议</p>
+</div>
+<div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-semibold bg-white shadow-sm rounded-md text-on-surface">最近30天</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface rounded-md transition-all">本季度</button>
+</div>
+</div>
+<!-- AI Strategy Insight Panel (Requirement 1) -->
+<section class="stripe-card p-6 rounded-xl border-l-4 border-l-primary bg-indigo-50/30">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-bold text-primary mb-1 uppercase tracking-wider">AI 策略洞察 · 本周建议</h3>
+<p class="text-sm text-on-surface leading-relaxed">
+                        您的 <span class="font-bold">数据分析岗位</span> 简历在互联网行业的转化率提升了 <span class="text-success font-bold">15%</span>，建议继续保持当前的简历修改策略。
+                        同时检测到您在 <span class="font-bold">金融科技</span> 领域的面试转化率处于低位 (4%)，建议增加相关领域的业务知识储备或调整期望。
+                    </p>
+</div>
+<button class="text-xs font-bold text-primary hover:underline">查看详情</button>
+</div>
+</section>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="stripe-card p-6 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">投递总数</span>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="send">send</span>
+</div>
+<div class="text-2xl font-bold">128</div>
+<div class="mt-2 text-xs text-success font-medium flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                    +12% <span class="text-on-surface-variant/60 ml-1">vs 上月</span>
+</div>
+</div>
+<div class="stripe-card p-6 rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">面试邀请</span>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="groups">groups</span>
+</div>
+<div class="text-2xl font-bold">14</div>
+<div class="mt-2 text-xs text-success font-medium flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                    +20% <span class="text-on-surface-variant/60 ml-1">vs 上月</span>
+</div>
+</div>
+<!-- Requirement 2: Application Funnel with Rates -->
+<div class="md:col-span-2 stripe-card p-6 rounded-xl bg-slate-900 text-white">
+<div class="flex justify-between items-start mb-6">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">全链路转化漏斗</span>
+<span class="px-2 py-0.5 rounded bg-success/20 text-success text-[10px] font-bold">高于同类 85%</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex-1 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-400">投递 → 面试</span>
+<span class="text-xs font-bold text-success">10.9%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[11%]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-400">面试 → Offer</span>
+<span class="text-xs font-bold text-primary">14.3%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[14%]"></div>
+</div>
+</div>
+<div class="border-l border-slate-800 pl-6 flex flex-col items-center">
+<span class="text-3xl font-bold">2</span>
+<span class="text-[10px] text-slate-400 uppercase">Offer 已获得</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Row: Comparisons -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Requirement 3: Channel Performance (Applied vs Interview) -->
+<section class="stripe-card p-6 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider">不同来源渠道效果对比</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-[10px] font-bold text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 投递数
+                        </div>
+<div class="flex items-center gap-2 text-[10px] font-bold text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-indigo-200"></span> 面试数
+                        </div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="group">
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>LinkedIn</span>
+<span class="text-on-surface-variant">45 投递 / 8 面试</span>
+</div>
+<div class="h-4 flex gap-1 items-center">
+<div class="h-full bg-primary rounded-sm w-[60%]"></div>
+<div class="h-full bg-indigo-200 rounded-sm w-[15%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>BOSS 直聘</span>
+<span class="text-on-surface-variant">52 投递 / 4 面试</span>
+</div>
+<div class="h-4 flex gap-1 items-center">
+<div class="h-full bg-primary rounded-sm w-[70%]"></div>
+<div class="h-full bg-indigo-200 rounded-sm w-[8%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>内推渠道</span>
+<span class="text-on-surface-variant">12 投递 / 6 面试</span>
+</div>
+<div class="h-4 flex gap-1 items-center">
+<div class="h-full bg-primary rounded-sm w-[20%]"></div>
+<div class="h-full bg-indigo-200 rounded-sm w-[12%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Requirement 4: Custom vs Generic Resume -->
+<section class="stripe-card p-6 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider">简历类型效果分析 (回复率)</h2>
+<span class="text-[10px] text-on-surface-variant font-medium">数据更新至今天 10:00</span>
+</div>
+<div class="h-40 flex items-end justify-around gap-4 px-4 border-b border-outline-variant pb-2">
+<div class="w-20 group flex flex-col items-center gap-2">
+<div class="text-[10px] font-bold text-primary mb-1">28.5%</div>
+<div class="w-full bg-primary rounded-t-sm" style="height: 100%;"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">AI 定制化</span>
+</div>
+<div class="w-20 group flex flex-col items-center gap-2">
+<div class="text-[10px] font-bold text-on-surface-variant mb-1">8.2%</div>
+<div class="w-full bg-slate-200 rounded-t-sm" style="height: 30%;"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">通用简历</span>
+</div>
+</div>
+<p class="mt-4 text-[11px] text-on-surface-variant leading-relaxed">
+<span class="text-primary font-bold">结论：</span> 定制化简历能够显著提升 HR 的查阅意愿，建议在优质岗位投递时优先使用定制化版本。
+                </p>
+</section>
+</div>
+<!-- Bottom Row: Alerts and Distribution -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Requirement 5: No Feedback Warning List -->
+<section class="lg:col-span-2 stripe-card rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 border-b border-outline-variant flex items-center justify-between">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-lg" data-icon="report_problem">report_problem</span>
+                        长期无反馈预警
+                    </h2>
+<span class="text-[10px] font-bold bg-warning/10 text-warning px-2 py-0.5 rounded">需跟进 4</span>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="bg-slate-50 border-b border-outline-variant text-[10px] uppercase text-on-surface-variant font-bold">
+<th class="px-6 py-3">公司岗位</th>
+<th class="px-6 py-3">投递渠道</th>
+<th class="px-6 py-3">无反馈时间</th>
+<th class="px-6 py-3 text-right">操作建议</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold">字节跳动 · 产品经理</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-xs">LinkedIn</td>
+<td class="px-6 py-4 text-xs">14天</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-xs hover:underline">投递相似岗</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold">蚂蚁集团 · 数据专家</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-xs">内推</td>
+<td class="px-6 py-4 text-xs">10天</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-xs hover:underline">联系推荐人</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold">腾讯 · UI设计师</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant text-xs">BOSS直聘</td>
+<td class="px-6 py-4 text-xs">8天</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-xs hover:underline">打招呼</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Distribution Chart (Preserved but restyled) -->
+<section class="stripe-card p-6 rounded-xl flex flex-col">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider mb-8">岗位状态分布</h2>
+<div class="flex-1 flex flex-col items-center justify-center gap-6">
+<div class="relative h-32 w-32">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-slate-100" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-bold">128</span>
+<span class="text-[8px] font-bold text-on-surface-variant uppercase">Total</span>
+</div>
+</div>
+<div class="w-full space-y-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant">进行中</span>
+</div>
+<span class="font-bold">96 (75%)</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-indigo-200"></span>
+<span class="text-on-surface-variant">面试中</span>
+</div>
+<span class="font-bold">19 (15%)</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant/50">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-200"></span>
+<span>已拒绝</span>
+</div>
+<span class="font-bold">13 (10%)</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="mt-auto w-full py-10 bg-white border-t border-outline-variant">
+<div class="max-w-7xl mx-auto flex flex-col items-center gap-6 px-6 text-center">
+<div class="flex gap-8">
+<a class="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">关于我们</a>
+<a class="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">服务条款</a>
+<a class="text-xs font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">联系支持</a>
+</div>
+<p class="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-widest">© 2024 ApplyPilot AI Insight System. All rights reserved.</p>
+</div>
+</footer>
+</main>
+</body></html>
+
+<!-- 投递策略分析 (V2) - ApplyPilot Agent -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#0054d6",
+                        "background": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-surface": "#141b2b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001849",
+                        "primary": "#0050cb",
+                        "surface-dim": "#d3daef",
+                        "on-background": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-low": "#f1f3ff",
+                        "surface-container-high": "#e1e8fd",
+                        "on-surface-variant": "#424656",
+                        "outline": "#727687",
+                        "on-secondary-container": "#294487",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#cc4204",
+                        "tertiary-fixed": "#ffdbd0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e9edff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c2c6d8",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dae1ff",
+                        "on-secondary-fixed-variant": "#284386",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "tertiary": "#a33200",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-container-highest": "#dce2f7",
+                        "primary-fixed": "#dae1ff",
+                        "inverse-primary": "#b3c5ff",
+                        "secondary-container": "#9bb4fe",
+                        "secondary": "#425ca0",
+                        "on-tertiary-fixed": "#390c00",
+                        "primary-container": "#0066ff",
+                        "on-primary-container": "#f8f7ff",
+                        "surface": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#293040",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#001849",
+                        "on-tertiary-container": "#fff6f4",
+                        "surface-variant": "#dce2f7"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "PingFang SC", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "sans-serif"],
+                        "label": ["Inter", "PingFang SC", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', 'PingFang SC', sans-serif; }
+        .priority-high { color: #ba1a1a; background: #ffdad6; }
+        .priority-medium { color: #832600; background: #ffdbd0; }
+        .priority-low { color: #424656; background: #f1f3ff; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar Component -->
+<aside class="hidden lg:flex flex-col gap-2 p-4 h-screen w-64 border-r border-slate-200/50 bg-slate-50 sticky top-0">
+<div class="flex items-center gap-3 px-2 py-4 mb-4">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 tracking-tight leading-none">ApplyPilot</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest mt-1">智能求职助手</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                仪表盘
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-blue-600 shadow-sm rounded-lg hover:translate-x-1 transition-all duration-200 text-sm font-semibold ring-2 ring-blue-100/50" href="#">
+<span class="material-symbols-outlined" data-icon="work" style="font-variation-settings: 'FILL' 1;">work</span>
+                岗位列表
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="Ads_click">ads_click</span>
+                申请追踪
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+                数据统计
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="source">source</span>
+                来源管理
+            </a>
+</nav>
+<div class="mt-auto p-2">
+<button class="w-full bg-primary text-white py-3 px-4 rounded-xl font-bold text-sm shadow-md shadow-primary/20 hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                开始新申请
+            </button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar Component -->
+<header class="sticky top-0 z-50 w-full h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/50 px-8 flex items-center justify-between shadow-sm shadow-blue-900/5">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/10 transition-all placeholder:text-slate-400 focus:bg-white" placeholder="全局搜索职位、公司或关键词..." type="text"/>
+</div>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-1">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:border-primary/30 transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-sm" data-icon="tune">tune</span> 筛选
+                    </button>
+<button class="px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors whitespace-nowrap">技术类</button>
+<button class="px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors whitespace-nowrap">产品类</button>
+<button class="px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors whitespace-nowrap">深圳</button>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-4">
+<button class="relative text-slate-500 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-100">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-on-surface leading-none">王小明</p>
+<p class="text-[10px] text-on-surface-variant font-medium mt-1">高级产品经理</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtqlu1f_JN5TGxI4mgxsogb9Ktrvt5VU9ily8q93MAXrCrrK_r7t1037B44ckl4RUD7S3su_veOaiv6jDTOf2XV0DlrOs3C2EMsWQSKH6WmkYvHJNmUFTm0NHY11UyIT5nLmOgHP15l2NUecNZ4TjGaOkzmQLm5-KwH2vWOBBgU9V5jN54Iqxydmac95MK0VC2k5sAjnUT6giYJCcfUmuKxv4ksIVYzmN9Mss5Bc2GwiklrkzKqWljquG4RaniOf4axAoD3nyY9lz3"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 max-w-7xl mx-auto w-full space-y-8">
+<!-- Page Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-3">
+<h2 class="text-3xl font-black text-on-surface tracking-tight">岗位列表</h2>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-black uppercase rounded tracking-wider">48 个岗位</span>
+</div>
+<p class="text-on-surface-variant mt-1 font-medium">智能聚合全网优质职业机会</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
+<button class="px-3 py-1.5 bg-slate-100 text-slate-900 rounded-lg text-xs font-bold transition-all">列表视图</button>
+<button class="px-3 py-1.5 text-slate-400 rounded-lg text-xs font-bold hover:text-slate-600 transition-all">看板视图</button>
+</div>
+<select class="bg-white border-slate-200 shadow-sm rounded-xl text-xs font-bold text-on-surface pr-8 focus:ring-primary/20 focus:border-primary/20">
+<option>排序: 最近更新</option>
+<option>排序: AI 匹配度</option>
+<option>排序: 截止日期</option>
+</select>
+</div>
+</section>
+<!-- Jobs Table -->
+<section class="bg-surface-container-lowest rounded-2xl shadow-[0_8px_32px_rgba(20,27,43,0.04)] overflow-hidden border border-slate-100">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead>
+<tr class="bg-slate-50/80 border-b border-slate-100">
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">主信息 (职位/公司)</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] w-24">优先级</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">地点</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">状态</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">截止日期</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">AI 建议动作</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] text-center">匹配度</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em] text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 1: Tencent -->
+<tr class="group hover:bg-slate-50/50 transition-colors duration-200">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center p-2 border border-blue-100 shadow-sm">
+<img alt="Tencent Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxYNpGmHsQP4kzCFb3QGJpWcMXBj87MeY6JjQJQlR_hw3ey_TPrkZpvSvydcMteTosFXPFbu8m2b1TSQu3J0s2lFbPr3lygffLuqT8qPYEmHiXxMyBi55trxJ2xLbuHkkYIWrKrwJE1_lgxQPAthJk5Svs-cuAWWK0l-k18pPXfbkXQCrWM3hK7E0GzanYQtWBGUiTJvT0O719M2mwWxb-Q0b-thzTzjzeRupetmkXYjuHAGw-agAQpi0AqYi16U_7WXoIPcZ4ZDIx"/>
+</div>
+<!-- "New" Badge -->
+<span class="absolute -top-1 -right-1 flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary border-2 border-white"></span>
+</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-on-surface">产品经理</span>
+<span class="px-1.5 py-0.5 bg-slate-100 text-slate-400 text-[9px] font-bold rounded">腾讯</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[10px] text-slate-400" data-icon="link">link</span>
+<span class="text-[10px] text-slate-400 font-medium">来自: 官网投递</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 priority-high text-[10px] font-black uppercase rounded-lg">高优先级</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-semibold text-on-surface-variant">深圳</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-[10px] font-black uppercase rounded-full">面试中</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-error">11-20 (明天)</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full animate-pulse"></span>
+<span class="text-[10px] text-error/70 font-bold uppercase tracking-tighter">紧急处理</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-xs font-bold">查看面试面经</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col items-center gap-1">
+<span class="text-xs font-black text-blue-600">92%</span>
+<div class="w-12 bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full" style="width: 92%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Google -->
+<tr class="group hover:bg-slate-50/50 transition-colors duration-200">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center p-2 border border-red-100 shadow-sm">
+<img alt="Google Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8WT-VEhevDFnEM88kn_FKJ8wAxOEzPJDgFLgRjnLnS3n7l06sIlbiaT24ERE7Qp1IS2dUtCwaGTTI8r1LSQd447daJ-LbVTfjhTJTjKwk44Z6RegNDK7o92TLVopF_N_2OI9MZb_-HppH1WvTNIKHlHg4HMrLtLf9rIH9J1kP4EmpAUhnavY5B_akFcg2DSBMKal6ziZqYzT0ZZ8wc1S8bp184vSpD0urY_BVOjVUnYO358y6kLvKGKGL1GkPRzpED-52ozGlh41M"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-on-surface">Software Engineer</span>
+<span class="px-1.5 py-0.5 bg-slate-100 text-slate-400 text-[9px] font-bold rounded">Google</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<img alt="LinkedIn" class="w-3 h-3 grayscale opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcRFydST1NMYr3qnXsIJ4kK8tWNUpuzZHS-Of7CLYdi9QBHEZ6ue7c7GkVAIhgVnvWqQtb4YgRYEqx8BXD74ouAK9hp889g2zXjtfq0wH8xIki9XQ3nor4nLRoYymtdz-uRNvB6HkejmaSIJ5TT4rgSfYTzcVtdUYiWkcPLB0vvYyyhNSl8uxBMt_JOFryAgyU-efvNyDT1RA4OfMkSxnd9mPBoGTKU7-8eRlkmHAq0XoI_yTqH1HB8JRq1urJ5iCnSnJpGUgGRDOL"/>
+<span class="text-[10px] text-slate-400 font-medium">来自: LinkedIn</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 priority-medium text-[10px] font-black uppercase rounded-lg">中优先级</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-semibold text-on-surface-variant">上海</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 bg-green-100 text-green-700 text-[10px] font-black uppercase rounded-full">已投递</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-bold text-on-surface-variant">12-05 (15天后)</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-slate-600">
+<span class="material-symbols-outlined text-sm" data-icon="hourglass_empty">hourglass_empty</span>
+<span class="text-xs font-bold">等待反馈</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col items-center gap-1">
+<span class="text-xs font-black text-blue-400">85%</span>
+<div class="w-12 bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-blue-400 h-full" style="width: 85%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: ByteDance -->
+<tr class="group hover:bg-slate-50/50 transition-colors duration-200">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center p-2 shadow-sm">
+<img alt="ByteDance Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmfIgsKJnBJjnREHLbUhroREkVMI-6Pmn4DwDPosrdfhe5ZOHs2bpgm9WQa43aUYynddHhBFBQ4x65lAtRPvHSJKZWdjGfFITaXX2BeZU00JNhCOp7Uq1K-HyBsW3IDNkFCyb6NiJosR9LH2KnYmWSIK_CUQzKTY_x3ha-oQG-pt3P32KcporQ-b-m6NQaimwd0-79t19Od2FRXFPQsmYRUbIYFwwgeo7WCFSEjnQw1HGdXJrFBkKKAmWsZ0XydCzS_P2MO0qmr_1X"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-on-surface">数据分析师</span>
+<span class="px-1.5 py-0.5 bg-slate-100 text-slate-400 text-[9px] font-bold rounded">字节跳动</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[10px] text-slate-400" data-icon="language">language</span>
+<span class="text-[10px] text-slate-400 font-medium">来自: 直聘网</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 priority-high text-[10px] font-black uppercase rounded-lg">高优先级</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-semibold text-on-surface-variant">北京</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-black uppercase rounded-full">已收藏</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-bold text-on-surface-variant">12-20 (30天后)</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+<span class="text-xs font-bold">建议立即投递</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col items-center gap-1">
+<span class="text-xs font-black text-blue-300">78%</span>
+<div class="w-12 bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-blue-300 h-full" style="width: 78%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Alibaba -->
+<tr class="group hover:bg-slate-50/50 transition-colors duration-200">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center p-2 border border-orange-100 shadow-sm">
+<img alt="Alibaba Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvfXwlDe3bsY2Qn1T46MEsEjKC8-PmAGiduQrFjGo2Q04Jw0cHHmzFS2hvrYZqig1vfzpkA1-7GU6Xqgg8Xcb1PU9nMmzbrnoOf2rGg_bU_Q54PDiv0gR-93wzXGwwK-gm0X9QIrBGkvsAIbem4-5gWEkfNCvlGJTx5fcEVHNdU-PugTZpFm86FidTD2_YdlPLMznV6oDFPq1c2Ycc-uVcJMIBrjqbSHj12rae8pAyTm8App6IsNDxY11fyLtBLHU85zpHvnz9hp1C"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-on-surface">前端开发专家</span>
+<span class="px-1.5 py-0.5 bg-slate-100 text-slate-400 text-[9px] font-bold rounded">阿里巴巴</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[10px] text-slate-400" data-icon="work_outline">work_outline</span>
+<span class="text-[10px] text-slate-400 font-medium">来自: 内部内推</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 priority-low text-[10px] font-black uppercase rounded-lg">低优先级</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-semibold text-on-surface-variant">杭州</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 bg-yellow-100 text-yellow-700 text-[10px] font-black uppercase rounded-full">流程中</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-error">11-21 (2天后)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-amber-600">
+<span class="material-symbols-outlined text-sm" data-icon="edit_note">edit_note</span>
+<span class="text-xs font-bold">补充项目背景</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col items-center gap-1">
+<span class="text-xs font-black text-blue-500">89%</span>
+<div class="w-12 bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-blue-500 h-full" style="width: 89%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50/50 flex items-center justify-between border-t border-slate-100">
+<p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Page 1 of 12</p>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded-lg hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-primary text-white text-[10px] font-black shadow-md shadow-primary/20">1</button>
+<button class="w-7 h-7 rounded-lg hover:bg-slate-200 text-[10px] font-bold text-slate-500 transition-colors">2</button>
+<button class="w-7 h-7 rounded-lg hover:bg-slate-200 text-[10px] font-bold text-slate-500 transition-colors">3</button>
+<span class="text-[10px] font-bold px-1 text-slate-300">...</span>
+<button class="w-7 h-7 rounded-lg hover:bg-slate-200 text-[10px] font-bold text-slate-500 transition-colors">12</button>
+<button class="p-1 rounded-lg hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- AI Insight Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-6 text-white relative overflow-hidden shadow-xl shadow-blue-500/20">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="text-sm font-black uppercase tracking-widest">AI 智能匹配分析</h3>
+</div>
+<p class="text-xl font-bold max-w-md leading-relaxed">基于最新简历，我们发现您与 "腾讯 产品经理" 的匹配度已从 88% 提升至 92%，核心原因：增加了社交类产品项目经验。</p>
+</div>
+<div class="mt-8 flex gap-3">
+<button class="bg-white text-blue-700 px-6 py-2.5 rounded-xl text-xs font-black hover:bg-blue-50 transition-all shadow-lg shadow-black/10">一键优化简历</button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-6 py-2.5 rounded-xl text-xs font-black hover:bg-white/20 transition-all">查看详细匹配报告</button>
+</div>
+</div>
+<!-- Decorative Light Effect -->
+<div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+<div class="bg-white rounded-2xl p-6 border border-slate-100 flex flex-col gap-4 shadow-sm">
+<div class="flex items-center justify-between">
+<h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest">本月投递进度</h3>
+<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="text-4xl font-black text-on-surface tracking-tighter">12 <span class="text-sm font-medium text-slate-300">/ 50</span></div>
+<p class="text-[10px] font-bold text-slate-400 mt-1 uppercase">当前进度: 24%</p>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 24%"></div>
+</div>
+<p class="text-[10px] text-slate-400 text-center font-medium italic">再投递 8 个职位即可达到周活跃目标</p>
+</div>
+</section>
+</div>
+<!-- Footer Component -->
+<footer class="mt-auto border-t border-slate-100 bg-white py-8">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">© 2024 ApplyPilot AI. All Rights Reserved.</p>
+<div class="flex items-center gap-6">
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors uppercase tracking-widest" href="#">About Us</a>
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors uppercase tracking-widest" href="#">Terms</a>
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors uppercase tracking-widest" href="#">Privacy</a>
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors uppercase tracking-widest" href="#">Support</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>
+
+<!-- 岗位列表 (V2) - 策略优先展示 -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#0054d6",
+                        "background": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-surface": "#141b2b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001849",
+                        "primary": "#0050cb",
+                        "surface-dim": "#d3daef",
+                        "on-background": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-low": "#f1f3ff",
+                        "surface-container-high": "#e1e8fd",
+                        "on-surface-variant": "#424656",
+                        "outline": "#727687",
+                        "on-secondary-container": "#294487",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#cc4204",
+                        "tertiary-fixed": "#ffdbd0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e9edff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c2c6d8",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dae1ff",
+                        "on-secondary-fixed-variant": "#284386",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "tertiary": "#a33200",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-container-highest": "#dce2f7",
+                        "primary-fixed": "#dae1ff",
+                        "inverse-primary": "#b3c5ff",
+                        "secondary-container": "#9bb4fe",
+                        "secondary": "#425ca0",
+                        "on-tertiary-fixed": "#390c00",
+                        "primary-container": "#0066ff",
+                        "on-primary-container": "#f8f7ff",
+                        "surface": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#293040",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#001849",
+                        "on-tertiary-container": "#fff6f4",
+                        "surface-variant": "#dce2f7"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "PingFang SC", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "sans-serif"],
+                        "label": ["Inter", "PingFang SC", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', 'PingFang SC', sans-serif; }
+        .kanban-column { min-width: 300px; width: 300px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e1e8fd; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar Shell -->
+<aside class="hidden lg:flex flex-col gap-2 p-4 h-screen w-64 border-r border-slate-200/50 bg-slate-50 dark:bg-slate-950 shrink-0">
+<div class="px-2 py-6">
+<h1 class="text-lg font-black text-slate-900 dark:text-white tracking-tighter">ApplyPilot</h1>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-widest mt-1">智能求职助手</p>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">仪表盘</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="text-sm font-medium">岗位列表</span>
+</a>
+<!-- Active Navigation -->
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm rounded-lg transition-transform duration-200 translate-x-1 ring-2 ring-blue-100 dark:ring-blue-900" href="#">
+<span class="material-symbols-outlined" data-icon="Ads_click" style="font-variation-settings: 'FILL' 1;">ads_click</span>
+<span class="text-sm font-semibold">申请追踪</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-sm font-medium">数据统计</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="source">source</span>
+<span class="text-sm font-medium">来源管理</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200/50">
+<button class="w-full bg-primary text-on-primary py-2.5 px-4 rounded-xl text-sm font-semibold shadow-lg shadow-blue-900/10 flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                开始新申请
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 bg-background relative">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full lg:w-[calc(100%-16rem)] flex justify-between items-center px-8 h-16 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-50 border-b border-slate-200/50 dark:border-slate-800/50 shadow-sm shadow-blue-900/5">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-bold tracking-tighter text-blue-700 dark:text-blue-500">申请追踪</h2>
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-full">
+<button class="px-4 py-1.5 text-xs font-semibold bg-white shadow-sm rounded-full text-primary">看板视图</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface">列表视图</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="搜索公司或岗位..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-slate-50 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ring-2 ring-primary-container">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFWo27JGeSi7DgSR9aUVmlR_zWAMgbB2XNCkzsQgRRwYiIBLdNaRGXH39ZObRMI_UhoT6WriGkjh8ettogGaId9Wzgb3nMKtVmO2ZyaKooiMeJeNOY41Ke6CeFx_B97O7b4Czqmw0WVXUoI4_GF76wKVqNPmFAsM8jYKU1JpubWqNr3eIRMA0yIDnmUOxjx-4aFqTrLIfdrBwuOozPT6Z_z_vtZBNiX2vNO7ra2G1_pKNodX4VWtCoPPhR27wwUqNMHsXBScyHM3Cq"/>
+</div>
+</div>
+</header>
+<!-- Kanban Board Area -->
+<section class="mt-16 p-8 flex-1 overflow-x-auto custom-scrollbar">
+<div class="flex gap-6 h-full items-start">
+<!-- Column: 已收藏 (Wishlist) -->
+<div class="kanban-column flex flex-col h-full">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<h3 class="font-bold text-sm text-on-surface">已收藏</h3>
+<span class="text-xs font-medium text-outline bg-surface-container-high px-2 py-0.5 rounded-full">3</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto custom-scrollbar pb-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-transparent hover:border-primary/20 hover:shadow-md transition-all cursor-grab active:cursor-grabbing group">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center p-1 border border-slate-100">
+<img alt="Google Logo" class="w-full h-full object-contain" data-alt="minimalist tech company logo for google in a clean white rounded square" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaOHQKMis4qAszgJ6bCEw8RZjm30--WcXCwfMlfZulM_4ve4nfAQd4UziSa8yKYiGSqjx-iV3pSAD6WkWwJX1WcpP_4L8NVzQCFFU0qxAkkUlk4zYY-n6QOljgEfqIEOvoDeziOgRYslF6yBYTHyf1gqBQnxYLAUzryeLJI9fxqac9HTgloVy3IBUg-DQl5OCimo3zHXxUXIZEI2liUScNi4RZLVChyU9APGfaKettZoucXJdInISR9Au7DNjPmnEIFb7OVgeNi4sK"/>
+</div>
+<span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full uppercase tracking-tighter">98% 匹配</span>
+</div>
+<h4 class="font-bold text-on-surface text-[15px] mb-1 group-hover:text-primary transition-colors">高级产品经理</h4>
+<p class="text-xs text-on-surface-variant mb-4">Google · 混合办公</p>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>截止: 10月24日</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-transparent hover:border-primary/20 transition-all cursor-grab group">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center p-1 border border-slate-100">
+<img alt="Stripe Logo" class="w-full h-full object-contain" data-alt="slick fintech company logo for stripe with purple accent on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsuyizGEq1HMgTgqrvR-CwpdKs865T-y8DqVCdjkoHcGvsxpN2lokIjsA4wwPQDjvqQ1JVVFikwIHX_gn6PU7xykF5Sgved5lRN2Mi4EAD5svq8bSmVgmycL6Wn_FAnAV0iYnflTvZglN66lNxd60rf1BBoWKU2H4VeSDe42Pe6QQgLJA1GRPYCOluoEyJqq3CcuxWaON71rJvTQCXaGkvSdJpbSrUjQFDsse6BeMHX_YdmXxnPOvmbfr5h1p7wu8d_QzzlOPevcqG"/>
+</div>
+<span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full uppercase tracking-tighter">92% 匹配</span>
+</div>
+<h4 class="font-bold text-on-surface text-[15px] mb-1 group-hover:text-primary">资深前端开发工程师</h4>
+<p class="text-xs text-on-surface-variant mb-4">Stripe · 新加坡</p>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>截止: 11月02日</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: 待投递 (To Apply) -->
+<div class="kanban-column flex flex-col h-full">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<h3 class="font-bold text-sm text-on-surface">待投递</h3>
+<span class="text-xs font-medium text-outline bg-surface-container-high px-2 py-0.5 rounded-full">1</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="add">add</span></button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-amber-400 cursor-grab group">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center p-1">
+<img alt="Airbnb Logo" class="w-full h-full object-contain" data-alt="iconic coral colored airbnb logo on white background simple and clean" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvDBDU-RRE3aCgh04Nwx1UhsArD_VaNmRq7D_2VBZhv-cClKDrIbYI25WdrA-gqmkFtoaP64felyjQLVLQvywoX9YwbJBT9ouDlDOEyCn0pA5eERCAlX68OanKJLW1RzeeqHKAL2b0ep62JswYrseLU-MaK03EOktRvKDq2LGHuZEjIDsQusJpBovvQcU7q6W6lSp2mwMikWzBUWUfVGbhVFS-FQVO3F2aUGmk-CE6iv20AQsij2MjW-FdLGeHkOxnBl4c6cufaqDm"/>
+</div>
+<span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full uppercase tracking-tighter">即将截止</span>
+</div>
+<h4 class="font-bold text-on-surface text-[15px] mb-1 group-hover:text-primary">体验设计师</h4>
+<p class="text-xs text-on-surface-variant mb-4">Airbnb · 远程</p>
+<div class="p-2 bg-amber-50 rounded-lg border border-amber-100 mb-4">
+<p class="text-[10px] font-bold text-amber-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="priority_high">priority_high</span>
+                                    建议今日完成投递
+                                </p>
+</div>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>截止: 24h 内</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: 已投递 (Applied) -->
+<div class="kanban-column flex flex-col h-full">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<h3 class="font-bold text-sm text-on-surface">已投递</h3>
+<span class="text-xs font-medium text-outline bg-surface-container-high px-2 py-0.5 rounded-full">4</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm cursor-grab group">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center p-1">
+<img alt="Meta Logo" class="w-full h-full object-contain" data-alt="meta logo blue infinity symbol on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSFrcpUaZKhxA8KRfKp9obaLbqDetsHR8d-Wp1hOMDQkz-zuTz24btJxtYGSfgSv3i_5GeLfTSaDRoICGT3qtexw2CxOd5yt9K-EgkkLcZ-VDi11Vy96VhKPL3Hlm5-lqQ20XizZsg3gSyRI3xKRm7BDTb3v7GnjQMyJ53QabJQF2bxKt4zv4towJoM2rcFbsBiOfl97lD1BqlLE1wLNbQdY_LGgNgxXIAkKz_kUFtmD67sGyv1TRfcSnUJ-lX9k-zIrrAhgHahCvR"/>
+</div>
+<span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">已等待 5 天</span>
+</div>
+<h4 class="font-bold text-on-surface text-[15px] mb-1 group-hover:text-primary">产品分析师</h4>
+<p class="text-xs text-on-surface-variant mb-4">Meta · 门洛帕克</p>
+<div class="flex items-center justify-between text-[11px] text-outline border-t border-slate-50 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>投递于 10月18日</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: 面试中 (Interviewing) -->
+<div class="kanban-column flex flex-col h-full">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-purple-500"></span>
+<h3 class="font-bold text-sm text-on-surface">面试中</h3>
+<span class="text-xs font-medium text-outline bg-surface-container-high px-2 py-0.5 rounded-full">2</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm ring-2 ring-purple-100 cursor-grab group">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center p-1">
+<img alt="Apple Logo" class="w-full h-full object-contain" data-alt="classic apple logo black on white background minimalist design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1VvvaO2DIt99vN0J71A_Jo5Wo7oXL9pkaSgrxwFDx0htrcGvhDONmZWLM5y0VgOEzQsmHzQRbDf9VJcMAQZcHI4M7eoU-dSSBY3JSdt2DKuKyFjQB0kPnhy3v8OWtQQEdzPbyIaSUxVDyHq6G6cCjrDkVMdV7q5Ms0seSf6aSN2HEmb4R6aMvbWlBuZS-4QD-Z6tw5fmerNCLmQXyl-FX-bu17cb91JffOdOfTUhInVn-AxNd3PU3rO3M2v-PwJj2UwZ6lBe2Imim"/>
+</div>
+<span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">二轮面试</span>
+</div>
+<h4 class="font-bold text-on-surface text-[15px] mb-1 group-hover:text-primary">硬件系统工程师</h4>
+<p class="text-xs text-on-surface-variant mb-4">Apple · 库比蒂诺</p>
+<div class="p-2 bg-purple-50 rounded-lg border border-purple-100 mb-4">
+<p class="text-[10px] font-bold text-purple-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="event">event</span>
+                                    下一步：技术终面 (明天 14:00)
+                                </p>
+</div>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<div class="flex -space-x-2">
+<img alt="Interviewer 1" class="w-5 h-5 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTo4DSAENAedst1hVYwMyLeXDRYLjrwcM7EArgT3Jhrx2cU0mx3npiJI8dl-XWsPqA_FzEbc8R84Llypt3kuXfgeIzr3jMkAiSklL_5azkIbyMPwu06OULDNfqmFXYier87GFmCzMbbiDelUjX2c7ceYbLPMuZP76hcF4txvtAkRRB7C2s-aPN-SRgAVlRzJ2v_DBwEgFDtf0Em80vFIaKYpBxOM-l9wCJR5cSOZq--Ap99QxQm7xkp2MCz-G8e6AkbrStAJRhKBeG"/>
+<img alt="Interviewer 2" class="w-5 h-5 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSP5FyHfRGvFj2fzoTyb0ynIAU-3ZjCCn3sAfLr7tnQc0wYdkk4_2Zhza_gub5cvo_p0A35VfF6BrWDnpAUnuESNRsy12IedtWg1HNx0scLea5VyvDx3cib2IiNES57iCMeNnrvXp7ntP_pfJjbVqB33C2Ee-gaM4vxRbhPsqHNSD_Dl3wsifAOdD3iiMU5HPvi0wEQO96r9GV-ZgqLZA4TMYCu_jUTQfeVRVtVQf2vA-LmWm6996bzhoaJkaixPCkjdSIEe0B3S-p"/>
+</div>
+<span>2 位面试官</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm cursor-grab group">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center p-1">
+<img alt="Notion Logo" class="w-full h-full object-contain" data-alt="black and white notion icon typography focused tech logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUx4gLXpPVuVTKANcYmDQVINqAIYX6G_ExAiSiEsazTgide498D4ZiuZYax0RnahGyHOkBaEVtAITIX-NBGh6vIy-ojfZRlnIXYekeShTI7HRYTklZ--N_doiz9-akdPLbAS4y8-VrY2N6vU62q-qgJiYE-VadCJt1x9TXWeHd-whOgec9kBBO9rpQNFBSGhuQPpcT0dw23AFjLear4ksb8o_bQdNtfeoTjXviu2JqUcm-EhnEjntbXRIziycDqCoL4xMTI_R-BWWJ"/>
+</div>
+<span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">初筛通过</span>
+</div>
+<h4 class="font-bold text-on-surface text-[15px] mb-1 group-hover:text-primary">产品设计师</h4>
+<p class="text-xs text-on-surface-variant mb-4">Notion · 旧金山</p>
+<div class="p-2 bg-slate-50 rounded-lg border border-slate-100 mb-4">
+<p class="text-[10px] font-bold text-slate-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="description">description</span>
+                                    下一步：笔试/作品集演示
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Offer/录用 (Accepted) -->
+<div class="kanban-column flex flex-col h-full">
+<div class="flex items-center justify-between mb-4 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<h3 class="font-bold text-sm text-on-surface">Offer/录用</h3>
+<span class="text-xs font-medium text-outline bg-surface-container-high px-2 py-0.5 rounded-full">1</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-lg" data-icon="celebration">celebration</span></button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-gradient-to-br from-white to-emerald-50 p-4 rounded-xl shadow-lg shadow-emerald-900/5 ring-1 ring-emerald-100 cursor-grab group">
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center p-1 shadow-sm">
+<img alt="NVIDIA Logo" class="w-full h-full object-contain" data-alt="green nvidia logo showing professional high performance computing brand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpekqSXXBaOm2Dhao6ZdcgTWaNV5epbdjT6ay-bTpZ7zHPM9Zwbz6NyprN9a0Wx0g2dmGbPOK92vl6PfcAYvExybqylEUxE2L7PhnKDKJixL3JsLt1Ru4-c1Sbre3smfpCy6VITYv_YYF-4tHnmBTukOi-QdG7Mv4xTXBo5rTk3NN-R1NRo5uR0E5rYENYTf7DjmBwRPsKmDwmn1zI-r_HBdBsuQimrHvuEO7BcSaI24fOMP51qPINxAbxGUvqmtP2H1c-te5GSqxe"/>
+</div>
+<span class="material-symbols-outlined text-emerald-500" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<h4 class="font-bold text-on-surface text-[15px] mb-1 group-hover:text-emerald-600 transition-colors">AI 算法工程师</h4>
+<p class="text-xs text-on-surface-variant mb-4">NVIDIA · 圣克拉拉</p>
+<div class="p-2 bg-emerald-500 text-white rounded-lg mb-4 text-center">
+<p class="text-[10px] font-bold tracking-widest uppercase">已收到正式 Offer</p>
+</div>
+<div class="flex items-center justify-between text-[11px] text-emerald-700 font-medium">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule_send">schedule_send</span>
+<span>确认截止: 10月30日</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Shell -->
+<footer class="mt-auto border-t border-slate-100 dark:border-slate-900 bg-slate-50 dark:bg-slate-950 py-4">
+<div class="w-full max-w-7xl mx-auto flex flex-col items-center gap-2 px-6">
+<p class="text-xs font-normal tracking-wide text-slate-400 dark:text-slate-600">© 2024 ApplyPilot AI. 保留所有权利。</p>
+<div class="flex gap-4">
+<a class="text-xs text-slate-400 hover:text-blue-600 transition-colors" href="#">关于我们</a>
+<a class="text-xs text-slate-400 hover:text-blue-600 transition-colors" href="#">服务条款</a>
+<a class="text-xs text-slate-400 hover:text-blue-600 transition-colors" href="#">隐私政策</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Only for tracker) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform active:scale-95 group z-[100]">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+<span class="absolute right-full mr-4 bg-on-surface text-white px-3 py-1.5 rounded-lg text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">添加新申请</span>
+</button>
+</body></html>

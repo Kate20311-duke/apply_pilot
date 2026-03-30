@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dashboard-canvas: #f8f9fb;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+}
+
+/* 总览仪表盘 */
+.linear-border {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.linear-shadow {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+.clip-funnel-1 {
+  clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
+}
+.clip-funnel-2 {
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
+}
+.clip-funnel-3 {
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
+}
+
+/* 岗位列表 */
+.priority-high {
+  color: #ba1a1a;
+  background: #ffdad6;
+}
+.priority-medium {
+  color: #832600;
+  background: #ffdbd0;
+}
+.priority-low {
+  color: #424656;
+  background: #f1f3ff;
+}
+
+/* 岗位详情工作台 */
+.workbench-panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+}
+.step-active {
+  color: #0050cb;
+  border-left: 2px solid #0050cb;
+  background: rgba(0, 80, 203, 0.04);
+}
+.step-inactive {
+  color: #64748b;
+  border-left: 2px solid transparent;
+}
+
+.workbench-scroll ::-webkit-scrollbar {
+  width: 4px;
+}
+.workbench-scroll ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.workbench-scroll ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* 申请追踪看板 */
+.kanban-column {
+  min-width: 300px;
+  width: 300px;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e1e8fd;
+  border-radius: 10px;
+}
+
+/* 投递策略分析（Stitch 使用 stripe-card + indigo 主色，与全局 primary 蓝分离） */
+.stripe-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.05),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+.stripe-card:hover {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* 岗位发现：Stitch 动画 */
+.status-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.toast-slide-in {
+  animation: slideIn 0.5s ease-out forwards;
+}
+@keyframes slideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.glass-effect {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
